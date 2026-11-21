@@ -51,6 +51,10 @@
   mismo encuadre) para dar más vida al hero. Al hacerlo, valorar reintroducir
   acentos dorados en la franja (íconos y títulos) como "eco de color" de la
   foto. Mantener el resto neutro.
+- **YA PROBADO y descartado:** delineado amarillo en los bordes de navbar y
+  franja — al usuario le parecía rojizo/anaranjado (las líneas finas de 2px
+  de amarillo sobre navy se perciben así). No repetir a menos que la chaqueta
+  amarilla justifique una versión más gruesa/intencional.
 - El hero oscuro (`Hero.tsx`) se mantiene como alternativa/comparación en la
   home (page.tsx muestra ambos). Al decidir el definitivo, eliminar el otro
   bloque de page.tsx.
