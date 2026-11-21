@@ -48,10 +48,11 @@ export default function Logo({ dark = false, className = "" }: LogoProps) {
       {/* Línea divisoria */}
       <span className={`mx-0.5 ml-1 h-7 w-px flex-shrink-0 ${divider}`} aria-hidden="true" />
 
-      {/* Texto del logo */}
+      {/* Texto del logo: letter-spacing calibrado para que ENGLISH (7
+          letras) y ASSISTANT (9 letras) terminen en el mismo ancho. */}
       <span className="ml-2.5 flex flex-col leading-tight">
-        <span className={`text-sm font-semibold tracking-[0.2em] ${txtTop}`}>English</span>
-        <span className={`text-sm font-bold tracking-wide ${txtBottom}`}>Assistant</span>
+        <span className={`text-sm font-bold tracking-[0.3em] ${txtTop}`}>English</span>
+        <span className={`text-sm font-bold tracking-[0.09em] ${txtBottom}`}>Assistant</span>
       </span>
     </span>
   );

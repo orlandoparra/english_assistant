@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Sparkles } from "lucide-react";
 
 /**
  * MissionSection: sección "Misión / Bienvenida".
@@ -20,10 +20,16 @@ export default function MissionSection() {
       <div className="grid items-center gap-x-10 gap-y-6 md:grid-cols-2 md:gap-y-8">
         {/* 1. Encabezado: antetítulo + título (móvil: order-1) */}
         <div className="order-1 md:order-none md:self-end">
-          {/* Antetítulo (eyebrow): identifica la sección como la misión.
-             Tipografía Inter y color azul marino (como la imagen de referencia). */}
-          <p className="w-fit font-[family-name:var(--font-inter)] text-base font-bold tracking-[0.18em] text-[#2b5c93]">
-            Nuestra Misión
+          {/* Antetítulo (eyebrow): misma pastilla del badge del hero (fondo
+              celeste suave, destello dorado y texto azul). */}
+          <p className="inline-flex w-fit items-center gap-2 rounded-full bg-[#e8f0fe] px-4 py-2">
+            <Sparkles
+              className="h-4 w-4"
+              style={{ color: "#f5b301", fill: "#f5b301" }}
+              strokeWidth={2.4}
+              aria-hidden="true"
+            />
+            <span className="text-sm font-semibold text-[#2563eb]">Nuestra Misión</span>
           </p>
 
           <h2 className="mt-2 font-[family-name:var(--font-inter)] text-3xl font-bold leading-tight text-slate-600 sm:text-4xl">
@@ -73,12 +79,14 @@ export default function MissionSection() {
 
           <Link
             href="#cursos"
-            className="mt-8 inline-flex w-[94%] items-center justify-center gap-3 rounded-full bg-[linear-gradient(180deg,#1d6fd6_0%,#154fb0_55%,#0b3aa0_100%)] px-7 py-3.5 text-sm font-bold text-white shadow-lg shadow-brand-700/30 ring-1 ring-inset ring-white/20 transition-all hover:-translate-y-0.5 hover:shadow-xl sm:w-auto sm:justify-start"
+            className="mt-8 inline-flex w-[94%] items-center justify-center gap-3 rounded-xl bg-[linear-gradient(180deg,#2b64e0_0%,#1d54d8_55%,#1a4cc4_100%)] px-7 py-3.5 text-base font-extrabold text-white ring-1 ring-inset ring-white/25 shadow-[0_4px_10px_-4px_rgba(29,84,216,0.28),0_1px_3px_rgba(14,28,78,0.15)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[linear-gradient(180deg,#3b74ea_0%,#2660e0_55%,#1f54cf_100%)] hover:shadow-[0_6px_14px_-4px_rgba(29,84,216,0.32),0_1px_4px_rgba(14,28,78,0.18)] active:translate-y-0 active:shadow-[0_2px_6px_-2px_rgba(29,84,216,0.3)] sm:w-auto sm:justify-start"
           >
             Conoce nuestros cursos
-            <span className="flex h-6 w-6 items-center justify-center rounded-full bg-white/20">
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </span>
+            <ArrowRight
+              className="h-[22px] w-[22px] text-[#A7D796]"
+              strokeWidth={3.2}
+              aria-hidden="true"
+            />
           </Link>
         </div>
       </div>
