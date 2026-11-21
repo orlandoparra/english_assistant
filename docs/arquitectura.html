@@ -90,7 +90,7 @@
   <header>
     <h1>English Assistant</h1>
     <p>Documento de arquitectura de la plataforma</p>
-    <div class="meta">Última actualización: 13 de noviembre de 2026</div>
+    <div class="meta">Última actualización: 14 de noviembre de 2026</div>
   </header>
 
   <main>
@@ -107,7 +107,7 @@
 └── docs/       → Documentación del proyecto (este y futuros HTML)</pre>
       <table>
         <tr><th>Capa</th><th>Tecnología</th><th>Responsabilidad</th></tr>
-        <tr><td>Frontend</td><td>Next.js 16, React 19, TypeScript, Tailwind 4</td><td>Páginas, diseño, interacción</td></tr>
+        <tr><td>Frontend</td><td>Next.js 16, React 19, TypeScript, Tailwind 4, lucide-react (iconos)</td><td>Páginas, diseño, interacción</td></tr>
         <tr><td>Backend</td><td>FastAPI, SQLAlchemy 2, SQLite</td><td>Usuarios, autenticación, datos</td></tr>
         <tr><td>Seguridad</td><td>JWT + Argon2</td><td>Tokens de sesión y cifrado de contraseñas</td></tr>
       </table>
@@ -121,7 +121,7 @@
     ├── app/              → PÁGINAS y rutas
     │   ├── layout.tsx    → Plantilla fija: {centro} + Footer + HelpButton (con AuthProvider).
     │   │                   Cada página aporta su propia barra superior.
-    │   ├── page.tsx      → Página principal "/" (encabezado Hero + MissionSection)
+    │   ├── page.tsx      → Página principal "/" (Hero + MissionSection + WhySection)
     │   ├── login/        → "/login": inicio de sesión
     │   ├── register/     → "/register": creación de cuenta
     │   ├── dashboard/    → "/dashboard": zona autenticada
@@ -130,9 +130,15 @@
     │   ├── Navbar.tsx    → Barra superior oscura que usa el hero de la home
     │   ├── Hero.tsx      → Encabezado oscuro inmersivo de la home (incluye Navbar)
     │   ├── MissionSection.tsx→ Sección de misión / bienvenida de la home
+    │   ├── WhySection.tsx→ Sección "Por qué English Assistant" (3 tarjetas de
+    │   │                   beneficios con iconos lucide-react). Montada en la
+    │   │                   home (page.tsx).
     │   ├── Footer.tsx    → Pie de página (4 columnas / acordeones)
     │   ├── Logo.tsx      → Logo "English Assistant" (SVG vectorial)
     │   ├── HelpButton.tsx→ Botón flotante de ayuda
+    │   ├── icons/        → Iconos SVG dibujados a mano (SolidIcons.tsx):
+    │   │                   alternativa a los iconos de lucide-react. En su mayoría
+    │   │                   sólidos/rellenos, con algún icono de línea (stroke)
     │   ├── auth/         → Login y registro: AuthShell (tarjeta + panel de marca),
     │   │                   FloatingField / FloatingSelect (etiqueta flotante),
     │   │                   ErrorBalloon (globo de error), CompletionMeter, etc.

@@ -16,7 +16,7 @@ import { ArrowRight } from "lucide-react";
  */
 export default function MissionSection() {
   return (
-    <section id="nosotros" className="mx-auto max-w-6xl px-6 py-16 md:py-20">
+    <section id="mision" className="mx-auto max-w-6xl px-6 py-16 md:py-20">
       <div className="grid items-center gap-x-10 gap-y-6 md:grid-cols-2 md:gap-y-8">
         {/* 1. Encabezado: antetítulo + título (móvil: order-1) */}
         <div className="order-1 md:order-none md:self-end">

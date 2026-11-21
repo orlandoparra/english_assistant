@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Montserrat, Caveat, Poppins, Inter } from "next/font/google";
+import { Montserrat, Caveat, Poppins, Inter, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import Footer from "@/components/Footer";
 import HelpButton from "@/components/HelpButton";
@@ -27,6 +27,14 @@ const poppins = Poppins({
   weight: ["500", "600", "700", "800"],
 });
 
+// Plus Jakarta Sans: tipografía display premium (producto/educativa), en
+// evaluación para el titular del HeroV2.
+const jakarta = Plus_Jakarta_Sans({
+  variable: "--font-jakarta",
+  subsets: ["latin"],
+  weight: ["500", "600", "700", "800"],
+});
+
 // Inter: sans-serif humanista para títulos de sección (p. ej. el de la Misión).
 const inter = Inter({
   variable: "--font-inter",
@@ -44,7 +52,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="es"
-      className={`${montserrat.variable} ${caveat.variable} ${poppins.variable} ${inter.variable} h-full antialiased`}
+      className={`${montserrat.variable} ${caveat.variable} ${poppins.variable} ${inter.variable} ${jakarta.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">
         {/*
