@@ -1,4 +1,4 @@
-import { MonitorSmartphone, Route, TrendingUp } from "lucide-react";
+import { MonitorSmartphone, Route, Sparkles, TrendingUp } from "lucide-react";
 
 /**
  * WhySection: sección "Por qué English Assistant".
@@ -34,8 +34,16 @@ export default function WhySection() {
     <section id="nosotros" className="mx-auto max-w-6xl px-6 py-16 md:py-20">
       {/* Encabezado */}
       <div className="mx-auto max-w-2xl text-center">
-        <p className="font-[family-name:var(--font-inter)] text-base font-bold tracking-[0.18em] text-[#2b5c93]">
-          Por qué English Assistant
+        {/* Eyebrow: misma pastilla del badge del hero (fondo celeste suave,
+            destello dorado y texto azul). */}
+        <p className="inline-flex w-fit items-center gap-2 rounded-full bg-[#e8f0fe] px-4 py-2">
+          <Sparkles
+            className="h-4 w-4"
+            style={{ color: "#f5b301", fill: "#f5b301" }}
+            strokeWidth={2.4}
+            aria-hidden="true"
+          />
+          <span className="text-sm font-semibold text-[#2563eb]">Por qué English Assistant</span>
         </p>
         <h2 className="mt-2 font-[family-name:var(--font-inter)] text-3xl font-bold leading-tight text-slate-600 sm:text-4xl">
           Un método profesional, pensado para estudiantes reales

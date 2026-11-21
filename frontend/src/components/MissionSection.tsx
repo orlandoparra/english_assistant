@@ -79,7 +79,7 @@ export default function MissionSection() {
 
           <Link
             href="#cursos"
-            className="mt-8 inline-flex w-[94%] items-center justify-center gap-3 rounded-xl bg-[#0d3e92] px-7 py-3.5 text-base font-extrabold text-white sm:w-auto sm:justify-start"
+            className="mt-8 inline-flex w-[94%] items-center justify-center gap-3 rounded-xl bg-[#0d3e92] px-7 py-3.5 text-base font-extrabold text-white transition-transform duration-200 hover:-translate-y-0.5 sm:w-auto sm:justify-start"
           >
             Conoce nuestros cursos
             <ArrowRight

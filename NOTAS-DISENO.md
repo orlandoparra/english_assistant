@@ -29,8 +29,10 @@
 - **Titular:** "Aprende inglés. / Abre tu mundo." (regla RAE: solo la primera
   palabra en mayúscula). Tipografía **Plus Jakarta Sans** extrabold.
 - **Párrafo del hero:** tipografía **Inter**.
-- **Botones:** planos, sin degradado/sombras/hover; `rounded-xl`; flecha
-  **blanca** fina (18px, trazo 2.4). Azul sólido `#0d3e92`.
+- **Botones:** planos, sin degradado/sombras/aro; `rounded-xl`; el ÚNICO
+  efecto permitido es el **movimiento al pasar el mouse**
+  (`hover:-translate-y-0.5`); flecha **blanca** fina (18px, trazo 2.4). Azul
+  sólido `#0d3e92`.
 - **Franja azul:** altura manual (`h-28` móvil/tablet, `lg:h-24`), 2 columnas en
   móvil, 4 en escritorio; íconos celestes `h-9/h-11`; títulos blancos.
 - **Foto (hero-student_b.png):** desktop anclada arriba-derecha dentro del

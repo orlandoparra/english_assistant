@@ -209,7 +209,7 @@ export default function HeroV2() {
             <div className="mt-9 flex flex-col gap-4 sm:flex-row">
               <Link
                 href="/register"
-                className="inline-flex items-center justify-center gap-3 rounded-xl bg-[#0d3e92] px-7 py-3.5 text-base font-extrabold text-white"
+                className="inline-flex items-center justify-center gap-3 rounded-xl bg-[#0d3e92] px-7 py-3.5 text-base font-extrabold text-white transition-transform duration-200 hover:-translate-y-0.5"
               >
                 Comenzar Ahora
                 {/* Flecha gruesa en el verde de referencia (sin insignia) */}
@@ -221,13 +221,12 @@ export default function HeroV2() {
               </Link>
               <a
                 href="#nosotros"
-                className="inline-flex items-center justify-center gap-3 rounded-xl border-2 border-slate-200 bg-white px-7 py-4 text-base font-extrabold shadow-sm transition-colors hover:border-slate-300"
-                style={{ color: "#0f1f3d" }}
+                className="inline-flex items-center justify-center gap-3 rounded-xl border-2 border-[#0d3e92] bg-white px-7 py-4 text-base font-extrabold text-[#0d3e92] transition-transform duration-200 hover:-translate-y-0.5"
               >
-                {/* Icono de play: círculo azul marino relleno con triángulo blanco */}
+                {/* Icono de play: círculo azul con triángulo blanco, delineado
+                    igual que el botón */}
                 <span
-                  className="flex h-7 w-7 items-center justify-center rounded-full"
-                  style={{ background: NAVY }}
+                  className="flex h-7 w-7 items-center justify-center rounded-full bg-[#0d3e92]"
                 >
                   <Play className="h-3.5 w-3.5 text-white" fill="currentColor" aria-hidden="true" />
                 </span>
