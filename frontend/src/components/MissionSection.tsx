@@ -79,12 +79,12 @@ export default function MissionSection() {
 
           <Link
             href="#cursos"
-            className="mt-8 inline-flex w-[94%] items-center justify-center gap-3 rounded-xl bg-[linear-gradient(180deg,#2b64e0_0%,#1d54d8_55%,#1a4cc4_100%)] px-7 py-3.5 text-base font-extrabold text-white ring-1 ring-inset ring-white/25 shadow-[0_4px_10px_-4px_rgba(29,84,216,0.28),0_1px_3px_rgba(14,28,78,0.15)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[linear-gradient(180deg,#3b74ea_0%,#2660e0_55%,#1f54cf_100%)] hover:shadow-[0_6px_14px_-4px_rgba(29,84,216,0.32),0_1px_4px_rgba(14,28,78,0.18)] active:translate-y-0 active:shadow-[0_2px_6px_-2px_rgba(29,84,216,0.3)] sm:w-auto sm:justify-start"
+            className="mt-8 inline-flex w-[94%] items-center justify-center gap-3 rounded-xl bg-[#0d3e92] px-7 py-3.5 text-base font-extrabold text-white sm:w-auto sm:justify-start"
           >
             Conoce nuestros cursos
             <ArrowRight
-              className="h-[22px] w-[22px] text-[#A7D796]"
-              strokeWidth={3.2}
+              className="h-[18px] w-[18px] text-white"
+              strokeWidth={2.4}
               aria-hidden="true"
             />
           </Link>

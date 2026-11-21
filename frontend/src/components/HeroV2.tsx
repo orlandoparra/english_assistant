@@ -38,7 +38,7 @@ import {
 
 // Paleta de la referencia
 const NAVY = "#0e1c4e"; // navbar, franja inferior y textos marinos
-const BLUE = "#1d54d8"; // titular destacado y botón primario
+const BLUE = "#0d3e92"; // titular destacado y botón primario (azul de la referencia)
 
 const navItems = [
   { icon: Home, label: "Inicio", href: "/", active: true },
@@ -191,16 +191,16 @@ export default function HeroV2() {
             {/* Titular */}
             <h1 className="mt-6 font-[family-name:var(--font-jakarta)] text-5xl font-extrabold leading-[1.05] tracking-tight sm:text-6xl lg:text-7xl">
               <span className="whitespace-nowrap" style={{ color: "#0f1f3d" }}>
-                Aprende Inglés.
+                Aprende inglés.
               </span>
               <br />
               <span className="whitespace-nowrap" style={{ color: BLUE }}>
-                Abre Tu Mundo.
+                Abre tu mundo.
               </span>
             </h1>
 
             {/* Párrafo */}
-            <p className="mt-6 max-w-md text-lg leading-8 text-slate-900 lg:max-w-lg lg:text-xl lg:leading-9">
+            <p className="mt-6 max-w-md font-[family-name:var(--font-inter)] text-lg leading-8 text-slate-900 lg:max-w-lg lg:text-xl lg:leading-9">
               Aprende inglés a tu ritmo. Desarrolla tus habilidades y alcanza
               nuevas oportunidades.
             </p>
@@ -209,13 +209,13 @@ export default function HeroV2() {
             <div className="mt-9 flex flex-col gap-4 sm:flex-row">
               <Link
                 href="/register"
-                className="inline-flex items-center justify-center gap-3 rounded-xl bg-[linear-gradient(180deg,#2b64e0_0%,#1d54d8_55%,#1a4cc4_100%)] px-7 py-3.5 text-base font-extrabold text-white ring-1 ring-inset ring-white/25 shadow-[0_4px_10px_-4px_rgba(29,84,216,0.28),0_1px_3px_rgba(14,28,78,0.15)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[linear-gradient(180deg,#3b74ea_0%,#2660e0_55%,#1f54cf_100%)] hover:shadow-[0_6px_14px_-4px_rgba(29,84,216,0.32),0_1px_4px_rgba(14,28,78,0.18)] active:translate-y-0 active:shadow-[0_2px_6px_-2px_rgba(29,84,216,0.3)]"
+                className="inline-flex items-center justify-center gap-3 rounded-xl bg-[#0d3e92] px-7 py-3.5 text-base font-extrabold text-white"
               >
                 Comenzar Ahora
                 {/* Flecha gruesa en el verde de referencia (sin insignia) */}
                 <ArrowRight
-                  className="h-[22px] w-[22px] text-[#A7D796]"
-                  strokeWidth={3.2}
+                  className="h-[18px] w-[18px] text-white"
+                  strokeWidth={2.4}
                   aria-hidden="true"
                 />
               </Link>
@@ -278,7 +278,7 @@ export default function HeroV2() {
                 }`}
               >
                 <Icon
-                  className="h-7 w-7 flex-shrink-0 text-sky-300 sm:h-9 sm:w-9"
+                  className="h-9 w-9 flex-shrink-0 text-sky-300 sm:h-11 sm:w-11"
                   strokeWidth={2}
                   aria-hidden="true"
                 />
