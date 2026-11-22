@@ -34,10 +34,14 @@
   (`hover:-translate-y-0.5`); flecha **blanca** fina (18px, trazo 2.4). Azul
   sólido `#0d3e92`.
 - **Franja azul:** altura manual (`h-28` móvil/tablet, `lg:h-24`), 2 columnas en
-  móvil, 4 en escritorio; íconos celestes `h-9/h-11`; títulos blancos.
-- **Foto (hero-student_b.png):** desktop anclada arriba-derecha dentro del
+  móvil, 4 en escritorio; íconos celestes `h-9/h-11`; TÍTULOS amarillos
+  `#f5b301` (decisión del usuario: el amarillo en texto grande sí se ve
+  dorado; solo falló en líneas finas de 2px); subtítulos `slate-300`.
+- **Foto (hero-student_a.png, 1672×941 horizontal):** desktop anclada arriba-derecha dentro del
   contenedor de 1600px (54% del ancho) con desvanecidos izquierdo y derecho;
   móvil en flujo debajo del texto, 124% de ancho con desvanecido superior.
+  Chaqueta de mezclilla azul — hace eco natural con la paleta navy/celeste
+  (el plan de acentos ámbar/dorados quedó descartado con esta foto).
 - **Tarjeta "De A1 a C2":** glassmorphism (vidrio blanco), flotante en desktop,
   sobre la foto en móvil.
 - **Badge:** pastilla celeste `#e8f0fe`, estrella amarilla, texto
@@ -47,14 +51,16 @@
 
 ## Pendientes / ideas
 
-- **Cambiar el color de la chaqueta de la joven a amarillo** (misma foto,
-  mismo encuadre) para dar más vida al hero. Al hacerlo, valorar reintroducir
-  acentos dorados en la franja (íconos y títulos) como "eco de color" de la
-  foto. Mantener el resto neutro.
+- **Cambiar el color de la chaqueta de la joven**: APLICADO — la foto nueva
+  (hero-student_b.png?v=2) tiene chaqueta NARANJA/terracota (no amarilla como
+  se planeaba). Integra bien con el hero; si se quiere "eco de color", los
+  acentos serían ámbar/naranja (≈#d97706), no dorados. La estrella amarilla
+  del badge sigue armonizando.
 - **YA PROBADO y descartado:** delineado amarillo en los bordes de navbar y
   franja — al usuario le parecía rojizo/anaranjado (las líneas finas de 2px
   de amarillo sobre navy se perciben así). No repetir a menos que la chaqueta
   amarilla justifique una versión más gruesa/intencional.
-- El hero oscuro (`Hero.tsx`) se mantiene como alternativa/comparación en la
-  home (page.tsx muestra ambos). Al decidir el definitivo, eliminar el otro
-  bloque de page.tsx.
+- **DECIDIDO (definitivo):** el hero claro (`HeroV2.tsx`) es el único en la
+  home; el oscuro (`Hero.tsx`) quedó como componente sin usar (por si se
+  necesita para algo especial). La imagen vertical `hero-student.png` ya no
+  se muestra en la home.

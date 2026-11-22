@@ -153,10 +153,10 @@ export default function HeroV2() {
             fondo claro sin líneas visibles. */}
         <div className="pointer-events-none relative order-2 w-full md:absolute md:inset-y-0 md:right-0 md:w-[54%] md:overflow-hidden md:order-1">
           <Image
-            src="/images/hero-student_b.png"
+            src="/images/hero-student_a.png"
             alt="Estudiante sonriendo con audífonos y una tablet"
-            width={1536}
-            height={1024}
+            width={1672}
+            height={941}
             priority
             quality={90}
             sizes="(min-width: 768px) 65vw, 100vw"
@@ -263,27 +263,27 @@ export default function HeroV2() {
           contenido max-w-[1600px]): su ancho es idéntico al del navbar. */}
       {/* Altura manual: ajústala a gusto (h-28 móvil/tablet, lg:h-24
           escritorio). El contenido se centra verticalmente. */}
-      <div className="h-28 w-full lg:h-24" style={{ background: NAVY }}>
+      <div className="h-36 w-full sm:h-32 lg:h-24" style={{ background: NAVY }}>
         <ul className="mx-auto grid h-full max-w-[1600px] content-center grid-cols-2 gap-x-1 gap-y-3 px-4 sm:grid-cols-2 sm:px-8 lg:grid-cols-4">
             {stripItems.map(({ icon: Icon, label, sub }, i) => (
               <li
                 key={label}
-                className={`flex items-center gap-2 px-2 sm:gap-4 sm:px-4 lg:px-8 lg:first:pl-0 lg:last:pr-0 ${
+                className={`flex items-center gap-3 px-2 sm:gap-4 sm:px-4 lg:px-8 lg:first:pl-0 lg:last:pr-0 ${
                   // Separadores verticales: en móvil y sm (2 columnas) solo los
                   // impares; en lg (4 columnas) todos menos el primero.
-                  i % 2 === 1 ? "border-l border-white/20" : ""
-                } ${i > 0 ? "lg:border-l lg:border-white/20" : ""} ${
+                  i % 2 === 1 ? "border-l-2 border-[#f5b301]/70" : ""
+                } ${i > 0 ? "lg:border-l-2 lg:border-[#f5b301]/70" : ""} ${
                   i === 2 ? "sm:border-l-0" : ""
                 }`}
               >
                 <Icon
-                  className="h-9 w-9 flex-shrink-0 text-sky-300 sm:h-11 sm:w-11"
+                  className="h-8 w-8 flex-shrink-0 text-white sm:h-10 sm:w-10 lg:h-10 lg:w-10"
                   strokeWidth={2}
                   aria-hidden="true"
                 />
                 <span className="leading-tight">
-                  <span className="block text-base font-extrabold text-white sm:text-lg">{label}</span>
-                  <span className="mt-0.5 block text-xs text-slate-300 sm:text-sm">{sub}</span>
+                  <span className="block text-base font-extrabold text-[#aca37e] sm:text-lg lg:text-xl">{label}</span>
+                  <span className="mt-0.5 block text-xs text-slate-300 sm:text-sm lg:text-base">{sub}</span>
                 </span>
               </li>
             ))}
