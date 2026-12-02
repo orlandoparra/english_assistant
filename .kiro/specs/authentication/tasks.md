@@ -159,14 +159,6 @@ Lenguajes: **Python** (backend, pytest + Hypothesis) y **TypeScript** (frontend,
 - [x] 12. Checkpoint final
   - Ensure all tests pass, ask the user if questions arise.
 
-## Notes
-
-- Las tareas marcadas con `*` son opcionales (pruebas) y pueden omitirse para un MVP más rápido.
-- Cada tarea referencia cláusulas de requisitos específicas para trazabilidad.
-- Las pruebas de propiedad implementan una única propiedad del diseño y se etiquetan con el formato **Feature: authentication, Property {número}: {texto}**; mínimo 100 iteraciones.
-- Los checkpoints aseguran validación incremental antes de avanzar.
-- `AGENTS.md` del frontend recuerda consultar `node_modules/next/dist/docs/` antes de usar APIs del App Router de Next.js 16.
-
 ## Task Dependency Graph
 
 ```json
@@ -180,3 +172,11 @@ Lenguajes: **Python** (backend, pytest + Hypothesis) y **TypeScript** (frontend,
   ]
 }
 ```
+
+## Notes
+
+- Las tareas marcadas con `*` son opcionales (pruebas) y pueden omitirse para un MVP más rápido.
+- Cada tarea referencia cláusulas de requisitos específicas para trazabilidad.
+- Las pruebas de propiedad implementan una única propiedad del diseño y se etiquetan con el formato **Feature: authentication, Property {número}: {texto}**; mínimo 100 iteraciones.
+- Los checkpoints aseguran validación incremental antes de avanzar.
+- `AGENTS.md` del frontend recuerda consultar `node_modules/next/dist/docs/` antes de usar APIs del App Router de Next.js 16.

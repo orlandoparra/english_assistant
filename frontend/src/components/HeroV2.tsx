@@ -58,7 +58,7 @@ const stripItems = [
 
 export default function HeroV2() {
   return (
-    <section className="relative w-full" aria-label="English Assistant - propuesta B">
+    <section className="relative w-full" style={{ zoom: 0.88 }} aria-label="English Assistant - propuesta B">
       {/* ============ 1. NAVBAR (plana, azul marino, a todo lo ancho) ============ */}
       <div className="w-full bg-[#0e1c4e]">
         <nav className="mx-auto flex max-w-[1600px] items-center gap-6 px-5 py-4 sm:px-8">
@@ -96,9 +96,10 @@ export default function HeroV2() {
                   href={href}
                   className={`relative flex items-center gap-1.5 rounded-full px-4 py-2 text-[15px] font-semibold transition-colors ${
                     active
-                      ? // Ítem activo: pastilla sutil (fondo más claro + aro fino)
-                        "bg-white/10 text-white ring-1 ring-inset ring-white/15"
-                      : "text-white/85 hover:bg-white/5 hover:text-white"
+                      ? // Ítem activo: pastilla sutil con aro dorado tenue, que
+                        // conecta la navbar con la franja
+                        "bg-white/10 text-white ring-1 ring-inset ring-[#facc15]/60"
+                      : "text-white/85 hover:bg-white/5 hover:text-[#facc15]"
                   }`}
                 >
                   <Icon
@@ -140,29 +141,27 @@ export default function HeroV2() {
           className="pointer-events-none absolute inset-0 bg-[linear-gradient(100deg,#ffffff_0%,#f3f5f9_45%,#e8ecf3_100%)]"
         />
 
-        {/* Contenido con tope de ancho: como la tarjeta del hero anterior,
-            TODO el bloque (texto + foto) vive dentro de un max-w centrado,
-            así el conjunto escala uniforme a cualquier ancho de ventana y la
-            foto nunca se despega del texto. */}
-        <div className="relative mx-auto flex w-full max-w-[1600px] flex-1 flex-col">
-
-        {/* Foto de la estudiante: en escritorio, tamaño natural (h-full +
-            w-auto) anclada a la derecha; en móvil pasa a flujo normal y se
-            muestra arriba del texto a ancho completo (antes estaba oculta en
-            pantallas pequeñas). El desvanecido izquierdo funde la foto con el
-            fondo claro sin líneas visibles. */}
-        <div className="pointer-events-none relative order-2 w-full md:absolute md:inset-y-0 md:right-0 md:w-[54%] md:overflow-hidden md:order-1">
+        {/* Foto de la estudiante: anclada al borde derecho de la VENTANA
+            (hija directa del contenedor full-width, no del max-w centrado),
+            así nunca deja hueco a la derecha en pantallas anchas ni con zoom.
+            En móvil pasa a flujo normal y se muestra arriba del texto a ancho
+            completo. El desvanecido izquierdo funde la foto con el fondo. */}
+        <div className="pointer-events-none relative order-2 w-full md:absolute md:inset-y-0 md:right-0 md:w-[55%] md:overflow-hidden md:order-1">
           <Image
-            src="/images/hero-student_a.png"
+            src="/images/hero_student.png"
             alt="Estudiante sonriendo con audífonos y una tablet"
             width={1672}
             height={941}
             priority
             quality={90}
             sizes="(min-width: 768px) 65vw, 100vw"
-            className="h-auto w-[124%] max-w-none -ml-[12%] [mask-composite:intersect] [mask-image:linear-gradient(to_right,transparent_0%,rgba(0,0,0,0.35)_14%,rgba(0,0,0,0.8)_34%,#000_55%),linear-gradient(to_bottom,transparent_0%,#000_8%)] [-webkit-mask-composite:source-in] [-webkit-mask-image:linear-gradient(to_right,transparent_0%,rgba(0,0,0,0.35)_14%,rgba(0,0,0,0.8)_34%,#000_55%),linear-gradient(to_bottom,transparent_0%,#000_8%)] md:h-full md:w-full md:ml-0 md:max-w-none md:object-cover md:object-[right_top] md:[mask-composite:intersect] md:[-webkit-mask-composite:source-in] md:[mask-image:linear-gradient(to_right,transparent_0%,rgba(0,0,0,0.35)_14%,rgba(0,0,0,0.8)_34%,#000_55%),linear-gradient(to_left,transparent_0%,#000_6%)] md:[-webkit-mask-image:linear-gradient(to_right,transparent_0%,rgba(0,0,0,0.35)_14%,rgba(0,0,0,0.8)_34%,#000_55%),linear-gradient(to_left,transparent_0%,#000_6%)]"
+            className="h-auto w-full max-w-none [mask-image:linear-gradient(to_right,transparent_0%,rgba(0,0,0,0.6)_6%,#000_16%)] [-webkit-mask-image:linear-gradient(to_right,transparent_0%,rgba(0,0,0,0.6)_6%,#000_16%)] md:h-full md:w-full md:max-w-none md:object-cover md:object-[right_top] md:[mask-image:linear-gradient(to_right,transparent_0%,rgba(0,0,0,0.6)_5%,#000_14%)] md:[-webkit-mask-image:linear-gradient(to_right,transparent_0%,rgba(0,0,0,0.6)_5%,#000_14%)]"
           />
         </div>
+
+        {/* Contenido con tope de ancho: el texto vive dentro de un max-w
+            centrado; la foto (arriba) se ancla al borde de la ventana. */}
+        <div className="relative mx-auto flex w-full max-w-[1600px] flex-1 flex-col">
 
         {/* Contenido a la izquierda */}
         {/* Padding asimétrico: poco aire arriba y más abajo -> la franja azul
@@ -171,15 +170,15 @@ export default function HeroV2() {
         {/* `w-full` es clave: dentro del flex-col evita que el bloque se
             encoja a su contenido y quede centrado; así el texto queda pegado
             a la izquierda con su padding lg:px-32. */}
-        <div className="relative order-1 w-full px-5 pt-8 pb-8 sm:px-8 sm:pb-12 md:order-2 md:pt-10 md:pb-28 lg:px-32 lg:pt-12 lg:pb-36">
-          <div className="max-w-2xl lg:max-w-3xl">
+        <div className="relative order-1 w-full px-5 pt-8 pb-8 sm:px-8 sm:pb-12 md:order-2 md:pt-10 md:pb-28 lg:pl-32 lg:pr-12 lg:pt-12 lg:pb-36">
+          <div className="max-w-2xl lg:max-w-2xl">
             {/* Badge: guion amarillo + texto en mayúsculas */}
             {/* Badge estilo pastilla: fondo celeste suave, texto azul y
                 destello dorado (como la referencia) */}
             <p className="inline-flex w-fit items-center gap-2 rounded-full bg-[#e8f0fe] px-4 py-2">
               <Sparkles
                 className="h-4 w-4"
-                style={{ color: "#f5b301", fill: "#f5b301" }}
+                style={{ color: "#facc15", fill: "#facc15" }}
                 strokeWidth={2.4}
                 aria-hidden="true"
               />
@@ -195,7 +194,7 @@ export default function HeroV2() {
               </span>
               <br />
               <span className="whitespace-nowrap" style={{ color: BLUE }}>
-                Abre tu mundo.
+                Expande tu mundo.
               </span>
             </h1>
 
@@ -243,7 +242,7 @@ export default function HeroV2() {
             desvanecida de la foto. En móvil queda absoluta SOBRE la foto para
             que el vidrio tenga contenido real detrás (recupera el efecto); en
             escritorio flota arriba de la franja. */}
-        <div className="absolute inset-x-5 bottom-3 z-10 flex justify-center md:inset-auto md:bottom-8 md:left-[54%] md:z-10 md:block md:w-auto">
+        <div className="absolute inset-x-5 bottom-3 z-10 flex justify-center md:inset-auto md:bottom-8 md:left-[46%] md:z-10 md:block md:w-auto">
           <div className="flex items-center gap-3 rounded-2xl border border-white/60 bg-white/45 px-4 py-3 shadow-[0_8px_30px_rgba(14,28,78,0.18)] backdrop-blur-xl">
             <span className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-[linear-gradient(180deg,#1d6fd6_0%,#154fb0_100%)] text-white shadow-md">
               <TrendingUp className="h-5 w-5" strokeWidth={2.4} aria-hidden="true" />
@@ -271,8 +270,8 @@ export default function HeroV2() {
                 className={`flex items-center gap-3 px-2 sm:gap-4 sm:px-4 lg:px-8 lg:first:pl-0 lg:last:pr-0 ${
                   // Separadores verticales: en móvil y sm (2 columnas) solo los
                   // impares; en lg (4 columnas) todos menos el primero.
-                  i % 2 === 1 ? "border-l-2 border-[#f5b301]/70" : ""
-                } ${i > 0 ? "lg:border-l-2 lg:border-[#f5b301]/70" : ""} ${
+                  i % 2 === 1 ? "border-l-2 border-[#facc15]/70" : ""
+                } ${i > 0 ? "lg:border-l-2 lg:border-[#facc15]/70" : ""} ${
                   i === 2 ? "sm:border-l-0" : ""
                 }`}
               >
@@ -282,7 +281,7 @@ export default function HeroV2() {
                   aria-hidden="true"
                 />
                 <span className="leading-tight">
-                  <span className="block text-base font-extrabold text-[#aca37e] sm:text-lg lg:text-xl">{label}</span>
+                  <span className="block text-base font-extrabold text-[#facc15] sm:text-lg lg:text-xl">{label}</span>
                   <span className="mt-0.5 block text-xs text-slate-300 sm:text-sm lg:text-base">{sub}</span>
                 </span>
               </li>
