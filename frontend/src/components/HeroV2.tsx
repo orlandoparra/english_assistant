@@ -3,19 +3,14 @@ import Link from "next/link";
 import {
   ArrowRight,
   BookOpen,
-  CircleHelp,
   Globe,
   Headphones,
-  Home,
-  Layers,
-  Mail,
   Mic,
   Play,
-  SignalHigh,
   Sparkles,
   TrendingUp,
-  User,
 } from "lucide-react";
+import SiteNavbar from "@/components/SiteNavbar";
 
 /**
  * HeroV2: versión alternativa del encabezado de la home, idéntica a la imagen
@@ -40,15 +35,6 @@ import {
 const NAVY = "#0e1c4e"; // navbar, franja inferior y textos marinos
 const BLUE = "#0d3e92"; // titular destacado y botón primario (azul de la referencia)
 
-const navItems = [
-  { icon: Home, label: "Inicio", href: "/", active: true },
-  { icon: Sparkles, label: "¿Por qué nosotros?", href: "#nosotros" },
-  { icon: SignalHigh, label: "Niveles", href: "#niveles" },
-  { icon: Layers, label: "4 Elementos", href: "#elementos" },
-  { icon: CircleHelp, label: "Preguntas", href: "#preguntas" },
-  { icon: Mail, label: "Contacto", href: "#contacto" },
-];
-
 const stripItems = [
   { icon: Headphones, label: "Listening", sub: "Entrena tu oído" },
   { icon: Mic, label: "Speaking", sub: "Gana confianza" },
@@ -59,75 +45,8 @@ const stripItems = [
 export default function HeroV2() {
   return (
     <section className="relative w-full" style={{ zoom: 0.88 }} aria-label="English Assistant - propuesta B">
-      {/* ============ 1. NAVBAR (plana, azul marino, a todo lo ancho) ============ */}
-      <div className="w-full bg-[#0e1c4e]">
-        <nav className="mx-auto flex max-w-[1600px] items-center gap-6 px-5 py-4 sm:px-8">
-          {/* Logo: monograma "EA" + divisor + "ENGLISH ASSISTANT" */}
-          <Link href="/" aria-label="English Assistant - Inicio" className="flex flex-shrink-0 items-center">
-            <svg width="46" height="30" viewBox="0 0 270 160" role="img" aria-label="EA">
-              {/* E blanca */}
-              <polygon points="0,0 128,0 109,28 0,28" fill="#ffffff" />
-              <path
-                d="M0,67 L103,67 L84,95 L28,95 L28,130 L128,130 L109,160 L0,160 Z"
-                fill="#ffffff"
-              />
-              {/* A: pierna izquierda celeste + pierna derecha blanca */}
-              <polygon points="165,0 200,0 118,160 83,160" fill="#7dd3fc" />
-              <polygon points="165,0 200,0 265,160 230,160" fill="#ffffff" />
-            </svg>
-
-            {/* Divisor vertical */}
-            <span className="mx-3 h-8 w-px flex-shrink-0 bg-white/30" aria-hidden="true" />
-
-            {/* Nombre en dos líneas: letter-spacing calibrado para que ambas
-                palabras terminen en el mismo ancho (ENGLISH 7 letras vs
-                ASSISTANT 9 letras). */}
-            <span className="flex flex-col leading-tight">
-              <span className="text-sm font-extrabold tracking-[0.3em] text-white">ENGLISH</span>
-              <span className="text-sm font-extrabold tracking-[0.09em] text-white">ASSISTANT</span>
-            </span>
-          </Link>
-
-          {/* Links centrados */}
-          <ul className="mx-auto hidden items-center gap-8 lg:flex">
-            {navItems.map(({ icon: Icon, label, href, active }) => (
-              <li key={label}>
-                <a
-                  href={href}
-                  className={`relative flex items-center gap-1.5 rounded-full px-4 py-2 text-[15px] font-semibold transition-colors ${
-                    active
-                      ? // Ítem activo: pastilla sutil con aro dorado tenue, que
-                        // conecta la navbar con la franja
-                        "bg-white/10 text-white ring-1 ring-inset ring-[#facc15]/60"
-                      : "text-white/85 hover:bg-white/5 hover:text-[#facc15]"
-                  }`}
-                >
-                  <Icon
-                    className="h-[18px] w-[18px] text-sky-300"
-                    strokeWidth={2.2}
-                    aria-hidden="true"
-                  />
-                  {label}
-                </a>
-              </li>
-            ))}
-          </ul>
-
-          {/* Botón "Login": fondo blanco, icono y letra celestes como los
-              íconos del navbar */}
-          <Link
-            href="/login"
-            className="ml-auto inline-flex flex-shrink-0 items-center gap-2 rounded-xl bg-[linear-gradient(180deg,#ffffff_0%,#eef2fb_100%)] px-6 py-3 text-[15px] font-semibold text-[#1d54d8] shadow-[0_4px_14px_rgba(14,28,78,0.25),inset_0_1px_0_#ffffff] ring-1 ring-inset ring-black/5 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_8px_22px_rgba(14,28,78,0.35),inset_0_1px_0_#ffffff] lg:ml-0"
-          >
-            <User
-              className="h-[18px] w-[18px] text-[#1d54d8]"
-              strokeWidth={2.6}
-              aria-hidden="true"
-            />
-            Login
-          </Link>
-        </nav>
-      </div>
+      {/* ============ 1. NAVBAR (compartida con las páginas internas) ============ */}
+      <SiteNavbar active="inicio" />
 
       {/* ============ 2. HERO CLARO ============ */}
       <div className="relative flex flex-col overflow-hidden bg-[#f1f4f9]">

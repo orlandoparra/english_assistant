@@ -1,6 +1,7 @@
 import ElementsSection from "@/components/ElementsSection";
 import HeroV2 from "@/components/HeroV2";
 import LearningAreasSection from "@/components/LearningAreasSection";
+import LevelsSection from "@/components/LevelsSection";
 import MissionSection from "@/components/MissionSection";
 import WhySection from "@/components/WhySection";
 
@@ -21,6 +22,9 @@ export default function Home() {
 
       {/* Sección: Los 4 Elementos (método central) */}
       <ElementsSection />
+
+      {/* Sección: Niveles de Inglés (ruta A1–C2, carrusel) */}
+      <LevelsSection />
     </>
   );
 }

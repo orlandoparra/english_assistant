@@ -1,0 +1,193 @@
+"use client";
+
+import Image from "next/image";
+import Link from "next/link";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { ChevronLeft, ChevronRight, Sparkles } from "lucide-react";
+import { levels } from "@/lib/levels";
+
+/**
+ * LevelsSection: sección "Niveles de Inglés" (ruta de aprendizaje A1–C2).
+ *
+ * Carrusel de tarjetas tipo artículo: foto arriba, código y nombre del nivel,
+ * descripción y un botón ancho al pie. Se mueve con las flechas o deslizando
+ * con el dedo (scroll-snap nativo). Visibles a la vez: 1 en móvil, 2 en
+ * tablet y 3 en escritorio.
+ *
+ * Los datos vienen de src/lib/levels.ts (compartidos con la página de cada
+ * nivel). Las imágenes viven en public/images/levels/; un nivel sin `image`
+ * muestra una cabecera de color hasta que se añada su foto.
+ *
+ * "Ver nivel" lleva a /niveles/[slug], la página con todos los temas.
+ *
+ * Client component: necesita estado para las flechas.
+ */
+
+/** Botón circular de flecha del carrusel. `className` decide dónde se ve. */
+function ArrowButton({
+  direction,
+  disabled,
+  onClick,
+  className = "",
+}: {
+  direction: "prev" | "next";
+  disabled: boolean;
+  onClick: () => void;
+  className?: string;
+}) {
+  const Icon = direction === "prev" ? ChevronLeft : ChevronRight;
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      disabled={disabled}
+      aria-label={direction === "prev" ? "Nivel anterior" : "Nivel siguiente"}
+      className={`h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#1d6fd6] text-white shadow-[0_4px_12px_rgba(15,23,42,0.22)] transition-all hover:bg-[#0d3e92] disabled:cursor-not-allowed disabled:opacity-35 disabled:hover:bg-[#1d6fd6] ${className}`}
+    >
+      <Icon className="h-5 w-5" strokeWidth={2.6} aria-hidden="true" />
+    </button>
+  );
+}
+
+export default function LevelsSection() {
+  const trackRef = useRef<HTMLDivElement>(null);
+  const [atStart, setAtStart] = useState(true);
+  const [atEnd, setAtEnd] = useState(false);
+
+  /** Distancia entre el inicio de una tarjeta y la siguiente (ancho + gap). */
+  const step = useCallback(() => {
+    const track = trackRef.current;
+    const first = track?.children[0] as HTMLElement | undefined;
+    const second = track?.children[1] as HTMLElement | undefined;
+    if (!first || !second) return 1;
+    return second.offsetLeft - first.offsetLeft;
+  }, []);
+
+  /** Deshabilita la flecha correspondiente al llegar al inicio o al final. */
+  const update = useCallback(() => {
+    const track = trackRef.current;
+    if (!track) return;
+    setAtStart(track.scrollLeft <= 2);
+    setAtEnd(track.scrollLeft + track.clientWidth >= track.scrollWidth - 2);
+  }, []);
+
+  useEffect(() => {
+    update();
+    window.addEventListener("resize", update);
+    return () => window.removeEventListener("resize", update);
+  }, [update]);
+
+  const scrollByCards = (direction: 1 | -1) => {
+    trackRef.current?.scrollBy({ left: direction * step(), behavior: "smooth" });
+  };
+
+  return (
+    <section id="niveles" className="mx-auto max-w-[1180px] px-6 py-16 md:py-20">
+      {/* Encabezado */}
+      <div className="mx-auto max-w-2xl text-center">
+        <p className="inline-flex w-fit items-center gap-2 rounded-full bg-[#e8f0fe] px-4 py-2">
+          <Sparkles
+            className="h-4 w-4"
+            style={{ color: "#facc15", fill: "#facc15" }}
+            strokeWidth={2.4}
+            aria-hidden="true"
+          />
+          <span className="text-sm font-semibold text-[#2563eb]">Tu ruta de aprendizaje</span>
+        </p>
+        <h2 className="mt-2 font-[family-name:var(--font-inter)] text-3xl font-bold leading-tight text-slate-600 sm:text-4xl">
+          Niveles de Inglés
+        </h2>
+        <p className="mx-auto mt-4 max-w-xl font-[family-name:var(--font-inter)] text-base leading-7 text-slate-600">
+          Seis niveles del Marco Común Europeo (MCER), de tus primeras frases a
+          un dominio total del idioma.
+        </p>
+      </div>
+
+      {/* Carrusel. Flechas a los lados desde tablet; en móvil van debajo,
+          centradas, para no restarle ancho a la tarjeta visible. */}
+      <div className="mt-12 flex items-center gap-4">
+        <ArrowButton
+          direction="prev"
+          disabled={atStart}
+          onClick={() => scrollByCards(-1)}
+          className="hidden sm:flex"
+        />
+
+        <div
+          ref={trackRef}
+          onScroll={update}
+          className="flex min-w-0 flex-1 snap-x snap-mandatory scroll-px-2 gap-6 overflow-x-auto scroll-smooth px-2 py-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          aria-label="Niveles de inglés"
+        >
+          {levels.map(({ slug, code, name, desc, image }) => (
+            <article
+              key={code}
+              className="flex shrink-0 basis-full snap-start flex-col rounded-xl border border-transparent bg-white p-4 shadow-[0_1px_3px_rgba(15,23,42,0.08)] transition-shadow duration-200 sm:basis-[calc(50%-12px)] lg:basis-[calc(33.333%-16px)] [&:hover]:border-slate-200 [&:hover]:shadow-[0_0_2px_rgba(15,23,42,0.35),0_3px_8px_rgba(15,23,42,0.22)] active:border-slate-200 active:shadow-[0_0_2px_rgba(15,23,42,0.35),0_3px_8px_rgba(15,23,42,0.22)]"
+            >
+              {/* Foto (o cabecera de color mientras falte la imagen) */}
+              <div className="relative aspect-[4/3] overflow-hidden rounded-lg">
+                {image ? (
+                  <Image
+                    src={image}
+                    alt={`Estudiante en el nivel ${code} ${name}`}
+                    fill
+                    sizes="(min-width: 1024px) 360px, (min-width: 640px) 50vw, 100vw"
+                    className="object-cover"
+                  />
+                ) : (
+                  <div className="flex h-full items-center justify-center bg-gradient-to-br from-[#1d4ed8] to-[#0e1c4e]">
+                    <span className="font-[family-name:var(--font-jakarta)] text-6xl font-extrabold text-white">
+                      {code}
+                    </span>
+                  </div>
+                )}
+              </div>
+
+              {/* Contenido */}
+              {/* Altura mínima: deja un espacio amplio entre la descripción y
+                  el botón, como en la referencia. */}
+              <div className="flex min-h-[15rem] flex-1 flex-col px-1 pt-5">
+                <h3 className="font-[family-name:var(--font-inter)] text-xl font-semibold leading-snug text-slate-900">
+                  {code} · {name}
+                </h3>
+                <p className="mb-6 mt-3 line-clamp-4 text-sm leading-6 text-slate-600">{desc}</p>
+
+                {/* Botón ancho al pie (mt-auto lo alinea abajo en todas las
+                    tarjetas). Lleva a la página del nivel. */}
+                <Link
+                  href={`/niveles/${slug}`}
+                  className="mt-auto w-full rounded-lg bg-[#1d6fd6] px-4 py-2.5 text-center text-sm font-semibold text-white transition-colors hover:bg-[#0d3e92]"
+                >
+                  Ver nivel
+                </Link>
+              </div>
+            </article>
+          ))}
+        </div>
+
+        <ArrowButton
+          direction="next"
+          disabled={atEnd}
+          onClick={() => scrollByCards(1)}
+          className="hidden sm:flex"
+        />
+      </div>
+
+      {/* Flechas en móvil: debajo del carrusel, centradas */}
+      <div className="mt-6 flex justify-center gap-16 sm:hidden">
+        <ArrowButton
+          direction="prev"
+          disabled={atStart}
+          onClick={() => scrollByCards(-1)}
+          className="flex"
+        />
+        <ArrowButton
+          direction="next"
+          disabled={atEnd}
+          onClick={() => scrollByCards(1)}
+          className="flex"
+        />
+      </div>
+    </section>
+  );
+}
