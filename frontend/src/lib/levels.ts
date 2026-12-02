@@ -23,6 +23,12 @@ export type Level = {
   block: string;
   desc: string;
   image?: string;
+  /**
+   * Encuadre de la foto cuando se recorta (valor CSS de object-position).
+   * Por defecto "center". "top" muestra la parte de arriba, útil si se corta
+   * la cabeza de la persona.
+   */
+  imagePosition?: string;
   topics: TopicGroup[];
 };
 
@@ -148,6 +154,9 @@ export const levels: Level[] = [
     block: "Usuario independiente",
     desc: "Conversa con fluidez y naturalidad con hablantes nativos y entiende textos complejos.",
     image: "/images/levels/b2.png",
+    // La foto es cuadrada y la tarjeta 4:3: se recorta arriba y abajo. Con
+    // "top" no se corta el cabello de la persona.
+    imagePosition: "top",
     topics: [
       {
         title: "Gramática",

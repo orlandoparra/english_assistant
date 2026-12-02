@@ -1,4 +1,5 @@
 import ElementsSection from "@/components/ElementsSection";
+import FaqSection from "@/components/FaqSection";
 import HeroV2 from "@/components/HeroV2";
 import LearningAreasSection from "@/components/LearningAreasSection";
 import LevelsSection from "@/components/LevelsSection";
@@ -25,6 +26,9 @@ export default function Home() {
 
       {/* Sección: Niveles de Inglés (ruta A1–C2, carrusel) */}
       <LevelsSection />
+
+      {/* Sección: Preguntas Frecuentes (acordeón) */}
+      <FaqSection />
     </>
   );
 }
