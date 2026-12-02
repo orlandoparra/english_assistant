@@ -25,7 +25,7 @@ export default function MissionSection() {
           <p className="inline-flex w-fit items-center gap-2 rounded-full bg-[#e8f0fe] px-4 py-2">
             <Sparkles
               className="h-4 w-4"
-              style={{ color: "#f5b301", fill: "#f5b301" }}
+              style={{ color: "#aca37e", fill: "#aca37e" }}
               strokeWidth={2.4}
               aria-hidden="true"
             />
@@ -79,7 +79,7 @@ export default function MissionSection() {
 
           <Link
             href="#cursos"
-            className="mt-8 inline-flex w-[94%] items-center justify-center gap-3 rounded-xl bg-[#0d3e92] px-7 py-3.5 text-base font-extrabold text-white transition-transform duration-200 hover:-translate-y-0.5 sm:w-auto sm:justify-start"
+            className="mt-8 inline-flex w-[94%] items-center justify-center gap-3 rounded-xl bg-[linear-gradient(180deg,#1d6fd6_0%,#154fb0_55%,#0b3aa0_100%)] px-7 py-3.5 text-base font-semibold text-white shadow-lg shadow-brand-700/30 ring-1 ring-inset ring-white/20 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-xl sm:w-auto sm:justify-start"
           >
             Conoce nuestros cursos
             <ArrowRight

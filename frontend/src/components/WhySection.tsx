@@ -1,4 +1,4 @@
-import { MonitorSmartphone, Route, Sparkles, TrendingUp } from "lucide-react";
+import { Book, Monitor, Sparkles, TrendingUp } from "lucide-react";
 
 /**
  * WhySection: sección "Por qué English Assistant".
@@ -7,18 +7,19 @@ import { MonitorSmartphone, Route, Sparkles, TrendingUp } from "lucide-react";
  * elegirnos") en tres tarjetas. Responde a una pregunta distinta a la sección
  * de contenidos (4 Elementos), por lo que no se solapa con ella.
  *
- * Mantiene el estilo del resto de la home: antetítulo (eyebrow) en Inter y azul
- * marino, título en Inter, y tarjetas redondeadas con iconos a color.
+ * Mantiene el encabezado del resto de la home (eyebrow en pastilla y título en
+ * Inter). Los beneficios van sin tarjeta, en columnas separadas por líneas
+ * verticales finas, con iconos de línea en dorado.
  */
 
 const benefits = [
   {
-    icon: MonitorSmartphone,
+    icon: Monitor,
     title: "Aprendizaje 100% flexible",
     text: "Estudia a tu propio ritmo, cuando y donde quieras, con un modelo pensado para estudiantes reales.",
   },
   {
-    icon: Route,
+    icon: Book,
     title: "Ruta clara de A1 a C2",
     text: "Avanza paso a paso con contenido organizado por niveles, sin saltarte conceptos clave.",
   },
@@ -39,7 +40,7 @@ export default function WhySection() {
         <p className="inline-flex w-fit items-center gap-2 rounded-full bg-[#e8f0fe] px-4 py-2">
           <Sparkles
             className="h-4 w-4"
-            style={{ color: "#f5b301", fill: "#f5b301" }}
+            style={{ color: "#aca37e", fill: "#aca37e" }}
             strokeWidth={2.4}
             aria-hidden="true"
           />
@@ -50,21 +51,21 @@ export default function WhySection() {
         </h2>
       </div>
 
-      {/* Tarjetas de beneficios: icono relleno en azul royal, centrado arriba,
-          título y texto centrados, con sombra marcada. */}
-      <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {/* Beneficios sin tarjeta: columnas separadas por una línea vertical
+          fina, icono de línea en dorado, título en negrita y texto gris. En
+          móvil se apilan sin separadores. */}
+      <div className="mt-14 grid gap-y-12 md:grid-cols-3 md:gap-y-0 md:divide-x md:divide-slate-200">
         {benefits.map(({ icon: Icon, title, text }) => (
-          <div
-            key={title}
-            className="rounded-3xl bg-white p-8 text-center shadow-xl shadow-slate-300/50 transition-shadow hover:shadow-2xl hover:shadow-slate-400/50"
-          >
+          <div key={title} className="px-6 text-center lg:px-10">
             <Icon
-              className="mx-auto h-11 w-11 text-[#2a4b9b]"
-              strokeWidth={2.4}
+              className="mx-auto h-11 w-11 text-[#c19a5b]"
+              strokeWidth={1.5}
               aria-hidden="true"
             />
-            <h3 className="mt-5 text-lg font-bold text-slate-800">{title}</h3>
-            <p className="mt-2 text-sm leading-6 text-slate-600">{text}</p>
+            <h3 className="mt-6 font-[family-name:var(--font-poppins)] text-xl font-bold text-slate-900">
+              {title}
+            </h3>
+            <p className="mx-auto mt-4 max-w-xs text-base leading-8 text-slate-500">{text}</p>
           </div>
         ))}
       </div>

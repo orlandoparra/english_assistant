@@ -1,4 +1,6 @@
+import ElementsSection from "@/components/ElementsSection";
 import HeroV2 from "@/components/HeroV2";
+import LearningAreasSection from "@/components/LearningAreasSection";
 import MissionSection from "@/components/MissionSection";
 import WhySection from "@/components/WhySection";
 
@@ -13,6 +15,12 @@ export default function Home() {
 
       {/* Sección: Por qué English Assistant (beneficios) */}
       <WhySection />
+
+      {/* Sección: Áreas de Aprendizaje (qué vas a dominar) */}
+      <LearningAreasSection />
+
+      {/* Sección: Los 4 Elementos (método central) */}
+      <ElementsSection />
     </>
   );
 }

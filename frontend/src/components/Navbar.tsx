@@ -75,7 +75,7 @@ export default function Navbar() {
         </button>
         <Link
           href="/login"
-          className="inline-flex items-center gap-2 rounded-full bg-[linear-gradient(180deg,#0b3aa0_0%,#1d6fd6_55%,#3b9bff_100%)] px-5 py-1.5 text-sm font-semibold text-white shadow-lg shadow-sky-500/40 ring-1 ring-inset ring-white/25 transition-transform hover:-translate-y-0.5"
+          className="inline-flex items-center gap-2 rounded-xl bg-[linear-gradient(180deg,#0b3aa0_0%,#1d6fd6_55%,#3b9bff_100%)] px-5 py-1.5 text-sm font-semibold text-white shadow-lg shadow-sky-500/40 ring-1 ring-inset ring-white/25 transition-transform hover:-translate-y-0.5"
         >
           <User
             className="h-4 w-4"

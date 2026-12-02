@@ -47,7 +47,7 @@ export default function FloatingSelect({
           value={value}
           onChange={(event) => onChange(event.target.value)}
           onBlur={onBlur}
-          className={`peer w-full appearance-none rounded-full border px-5 py-2.5 pr-11 text-sm transition-colors focus:outline-none focus:ring-2 ${
+          className={`peer w-full appearance-none rounded-xl border px-5 py-2.5 pr-11 text-sm transition-colors focus:outline-none focus:ring-2 ${
             value ? "text-slate-900" : "text-transparent"
           } ${
             floated && !hasError ? "bg-brand-500/5" : "bg-white"

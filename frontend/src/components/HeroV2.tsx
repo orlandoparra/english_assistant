@@ -117,7 +117,7 @@ export default function HeroV2() {
               íconos del navbar */}
           <Link
             href="/login"
-            className="ml-auto inline-flex flex-shrink-0 items-center gap-2 rounded-xl bg-white px-6 py-3 text-[15px] font-extrabold text-[#1d54d8] shadow-md ring-1 ring-inset ring-black/5 transition-transform hover:-translate-y-0.5 lg:ml-0"
+            className="ml-auto inline-flex flex-shrink-0 items-center gap-2 rounded-xl bg-[linear-gradient(180deg,#ffffff_0%,#eef2fb_100%)] px-6 py-3 text-[15px] font-semibold text-[#1d54d8] shadow-[0_4px_14px_rgba(14,28,78,0.25),inset_0_1px_0_#ffffff] ring-1 ring-inset ring-black/5 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_8px_22px_rgba(14,28,78,0.35),inset_0_1px_0_#ffffff] lg:ml-0"
           >
             <User
               className="h-[18px] w-[18px] text-[#1d54d8]"
@@ -208,10 +208,10 @@ export default function HeroV2() {
             <div className="mt-9 flex flex-col gap-4 sm:flex-row">
               <Link
                 href="/register"
-                className="inline-flex items-center justify-center gap-3 rounded-xl bg-[#0d3e92] px-7 py-3.5 text-base font-extrabold text-white transition-transform duration-200 hover:-translate-y-0.5"
+                className="inline-flex items-center justify-center gap-3 rounded-xl bg-[linear-gradient(180deg,#1d6fd6_0%,#154fb0_55%,#0b3aa0_100%)] px-7 py-3.5 text-base font-semibold text-white shadow-lg shadow-brand-700/30 ring-1 ring-inset ring-white/20 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-xl"
               >
                 Comenzar Ahora
-                {/* Flecha gruesa en el verde de referencia (sin insignia) */}
+                {/* Flecha de avance */}
                 <ArrowRight
                   className="h-[18px] w-[18px] text-white"
                   strokeWidth={2.4}
@@ -220,7 +220,7 @@ export default function HeroV2() {
               </Link>
               <a
                 href="#nosotros"
-                className="inline-flex items-center justify-center gap-3 rounded-xl border-2 border-[#0d3e92] bg-white px-7 py-4 text-base font-extrabold text-[#0d3e92] transition-transform duration-200 hover:-translate-y-0.5"
+                className="inline-flex items-center justify-center gap-3 rounded-xl border border-[#0d3e92]/30 bg-white px-7 py-3.5 text-base font-semibold text-[#0d3e92] shadow-sm ring-1 ring-inset ring-black/5 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#0d3e92]/50 hover:shadow-md"
               >
                 {/* Icono de play: círculo azul con triángulo blanco, delineado
                     igual que el botón */}

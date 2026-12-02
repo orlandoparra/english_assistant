@@ -165,7 +165,7 @@ export default function FloatingField({
               }
             }
           }}
-          className={`peer w-full rounded-full border px-5 py-2.5 text-sm text-slate-900 transition-colors placeholder-transparent focus:outline-none focus:ring-2 ${
+          className={`peer w-full rounded-xl border px-5 py-2.5 text-sm text-slate-900 transition-colors placeholder-transparent focus:outline-none focus:ring-2 ${
             isPassword ? "pr-11" : ""
           } ${
             // Fondo azul suave cuando el campo tiene contenido; blanco si está
