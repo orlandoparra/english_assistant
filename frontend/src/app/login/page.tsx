@@ -25,7 +25,7 @@
 import { useState, type FormEvent } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import AuthShell from "@/components/auth/AuthShell";
 import FloatingField from "@/components/auth/FloatingField";
 import { useAuth } from "@/context/AuthContext";
@@ -142,15 +142,9 @@ export default function LoginPage() {
 
   return (
     <AuthShell>
+      {/* "Volver al inicio" ya no va aquí: AuthShell lo muestra arriba a la
+          izquierda, fuera de la tarjeta, junto a la barra de navegación. */}
       <div className="flex flex-col gap-6">
-        <Link
-          href="/"
-          className="inline-flex items-center gap-1.5 self-start text-sm font-medium text-slate-600 transition-colors hover:text-brand-700"
-        >
-          <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-          Volver al inicio
-        </Link>
-
         <h1 className="text-center font-[family-name:var(--font-poppins)] text-2xl font-bold text-slate-900">
           Iniciar sesión
         </h1>

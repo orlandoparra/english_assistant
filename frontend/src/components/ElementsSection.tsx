@@ -9,8 +9,8 @@ import { ArrowRight, Sparkles } from "lucide-react";
  * (Aire, Agua, Tierra, Fuego) en cuatro tarjetas, y cierra con un botón
  * "Comenzar hoy" que lleva a /register.
  *
- * - Fondo azul marino de la navbar (#0e1c4e) a todo lo ancho, para destacarla
- *   como sección principal; línea amarilla inferior que la separa del footer.
+ * - Fondo azul marino de la navbar (#0e1c4e) a todo lo ancho. Es la única
+ *   sección oscura de la home, para destacarla como el método central.
  * - Encabezado en claro sobre el azul (pastilla translúcida y título blanco).
  * - Tarjetas blancas; al pasar el mouse se elevan con sombra. Se usa
  *   `[&:hover]` (no `hover:`) para que el efecto también se vea en la vista
@@ -97,10 +97,10 @@ const elements: {
 ];
 
 export default function ElementsSection() {
-  // Fondo azul marino de la navbar: bloque oscuro que destaca la sección
-  // principal. La línea amarilla inferior la separa del footer (casi negro).
+  // Fondo azul marino de la navbar: la única sección oscura de la home, para
+  // destacar el método como punto fuerte de la plataforma.
   return (
-    <section id="elementos" className="border-b-2 border-[#facc15]/70 bg-[#0e1c4e]">
+    <section id="elementos" className="bg-[#0e1c4e]">
       <div className="mx-auto max-w-[1180px] px-6 py-16 md:py-20">
         {/* Encabezado (en claro sobre el azul) */}
         <div className="mx-auto max-w-3xl text-center">

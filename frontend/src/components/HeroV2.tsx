@@ -10,7 +10,6 @@ import {
   Sparkles,
   TrendingUp,
 } from "lucide-react";
-import SiteNavbar from "@/components/SiteNavbar";
 
 /**
  * HeroV2: versión alternativa del encabezado de la home, idéntica a la imagen
@@ -36,17 +35,22 @@ const NAVY = "#0e1c4e"; // navbar, franja inferior y textos marinos
 const BLUE = "#0d3e92"; // titular destacado y botón primario (azul de la referencia)
 
 const stripItems = [
-  { icon: Headphones, label: "Listening", sub: "Entrena tu oído" },
-  { icon: Mic, label: "Speaking", sub: "Gana confianza" },
-  { icon: BookOpen, label: "Grammar", sub: "Aprende lo básico" },
-  { icon: Globe, label: "Vocabulary", sub: "Amplía tu mundo" },
+  // Subtítulos cortos (2 palabras) que dicen el beneficio de cada habilidad.
+  // "Grammar" decía "Aprende lo básico", que contradecía la ruta de A1 a C2.
+  // Mismo orden que "Los 4 Elementos" (Aire, Agua, Tierra, Fuego), para que la
+  // franja se lea como un adelanto de esa sección.
+  { icon: Mic, label: "Speaking", sub: "Habla con fluidez" },
+  { icon: Headphones, label: "Listening", sub: "Entiende a nativos" },
+  { icon: BookOpen, label: "Grammar", sub: "Escribe sin errores" },
+  { icon: Globe, label: "Vocabulary", sub: "Exprésate mejor" },
 ];
 
 export default function HeroV2() {
   return (
     <section className="relative w-full" style={{ zoom: 0.88 }} aria-label="English Assistant - propuesta B">
-      {/* ============ 1. NAVBAR (compartida con las páginas internas) ============ */}
-      <SiteNavbar active="inicio" />
+      {/* La barra de navegación ya no va aquí: se renderiza en page.tsx, fuera
+          del hero, para que pueda quedarse fija arriba al hacer scroll por toda
+          la página (una barra sticky solo se fija dentro de su contenedor). */}
 
       {/* ============ 2. HERO CLARO ============ */}
       <div className="relative flex flex-col overflow-hidden bg-[#f1f4f9]">
@@ -64,7 +68,11 @@ export default function HeroV2() {
             (hija directa del contenedor full-width, no del max-w centrado),
             así nunca deja hueco a la derecha en pantallas anchas ni con zoom.
             En móvil pasa a flujo normal y se muestra arriba del texto a ancho
-            completo. El desvanecido izquierdo funde la foto con el fondo. */}
+            completo. El desvanecido izquierdo funde la foto con el fondo: en
+            escritorio es amplio y gradual (de 0 a 38 % del ancho de la foto),
+            así la habitación clara se mezcla con el fondo del texto sin un
+            borde visible. La persona empieza hacia el 40 %, fuera del
+            desvanecido, y queda nítida. */}
         <div className="pointer-events-none relative order-2 w-full md:absolute md:inset-y-0 md:right-0 md:w-[55%] md:overflow-hidden md:order-1">
           <Image
             src="/images/hero_student.png"
@@ -74,7 +82,7 @@ export default function HeroV2() {
             priority
             quality={90}
             sizes="(min-width: 768px) 65vw, 100vw"
-            className="h-auto w-full max-w-none [mask-image:linear-gradient(to_right,transparent_0%,rgba(0,0,0,0.6)_6%,#000_16%)] [-webkit-mask-image:linear-gradient(to_right,transparent_0%,rgba(0,0,0,0.6)_6%,#000_16%)] md:h-full md:w-full md:max-w-none md:object-cover md:object-[right_top] md:[mask-image:linear-gradient(to_right,transparent_0%,rgba(0,0,0,0.6)_5%,#000_14%)] md:[-webkit-mask-image:linear-gradient(to_right,transparent_0%,rgba(0,0,0,0.6)_5%,#000_14%)]"
+            className="h-auto w-full max-w-none [mask-image:linear-gradient(to_right,transparent_0%,rgba(0,0,0,0.6)_6%,#000_16%)] [-webkit-mask-image:linear-gradient(to_right,transparent_0%,rgba(0,0,0,0.6)_6%,#000_16%)] md:h-full md:w-full md:max-w-none md:object-cover md:object-[right_top] md:[mask-image:linear-gradient(to_right,transparent_0%,rgba(0,0,0,0.25)_10%,rgba(0,0,0,0.6)_20%,rgba(0,0,0,0.88)_30%,#000_38%)] md:[-webkit-mask-image:linear-gradient(to_right,transparent_0%,rgba(0,0,0,0.25)_10%,rgba(0,0,0,0.6)_20%,rgba(0,0,0,0.88)_30%,#000_38%)]"
           />
         </div>
 
@@ -186,7 +194,7 @@ export default function HeroV2() {
             {stripItems.map(({ icon: Icon, label, sub }, i) => (
               <li
                 key={label}
-                className={`flex items-center gap-3 px-2 sm:gap-4 sm:px-4 lg:px-8 lg:first:pl-0 lg:last:pr-0 ${
+                className={`flex px-2 sm:px-4 lg:px-8 lg:first:pl-0 lg:last:pr-0 ${
                   // Separadores verticales: en móvil y sm (2 columnas) solo los
                   // impares; en lg (4 columnas) todos menos el primero.
                   i % 2 === 1 ? "border-l-2 border-[#facc15]/70" : ""
@@ -194,15 +202,31 @@ export default function HeroV2() {
                   i === 2 ? "sm:border-l-0" : ""
                 }`}
               >
-                <Icon
-                  className="h-8 w-8 flex-shrink-0 text-white sm:h-10 sm:w-10 lg:h-10 lg:w-10"
-                  strokeWidth={2}
-                  aria-hidden="true"
-                />
-                <span className="leading-tight">
-                  <span className="block text-base font-extrabold text-[#facc15] sm:text-lg lg:text-xl">{label}</span>
-                  <span className="mt-0.5 block text-xs text-slate-300 sm:text-sm lg:text-base">{sub}</span>
-                </span>
+                {/* Cada habilidad lleva a "Los 4 Elementos", donde se explica
+                    en detalle. Al pasar el mouse el subtítulo se aclara y
+                    aparece una flecha. */}
+                <a
+                  href="#elementos"
+                  aria-label={`${label}: ${sub}. Ver en el método de los 4 Elementos`}
+                  className="group flex w-full items-center gap-3 rounded-lg py-1 transition-colors sm:gap-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#facc15]/70"
+                >
+                  <Icon
+                    className="h-8 w-8 flex-shrink-0 text-white transition-transform duration-200 group-hover:scale-110 sm:h-10 sm:w-10 lg:h-10 lg:w-10"
+                    strokeWidth={2}
+                    aria-hidden="true"
+                  />
+                  <span className="leading-tight">
+                    <span className="block text-base font-extrabold text-[#facc15] sm:text-lg lg:text-xl">{label}</span>
+                    <span className="mt-0.5 flex items-center gap-1 text-xs text-slate-300 transition-colors group-hover:text-white sm:text-sm lg:text-base">
+                      {sub}
+                      <ArrowRight
+                        className="h-3.5 w-3.5 -translate-x-1 opacity-0 transition-all duration-200 group-hover:translate-x-0 group-hover:opacity-100"
+                        strokeWidth={2.6}
+                        aria-hidden="true"
+                      />
+                    </span>
+                  </span>
+                </a>
               </li>
             ))}
           </ul>

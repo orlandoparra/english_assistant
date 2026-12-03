@@ -3,7 +3,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import { ArrowLeft, ArrowRight, CheckCircle2 } from "lucide-react";
+import { ArrowRight, CheckCircle2 } from "lucide-react";
+import BackHomeLink from "@/components/BackHomeLink";
 import SiteNavbar from "@/components/SiteNavbar";
 import { getLevel, levels } from "@/lib/levels";
 
@@ -50,13 +51,7 @@ export default function LevelPage({ params }: PageProps<"/niveles/[slug]">) {
 
       <article className="mx-auto max-w-3xl px-6 pb-20 pt-8">
         {/* Volver a la página principal */}
-        <Link
-          href="/#niveles"
-          className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 transition-colors hover:text-brand-700"
-        >
-          <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-          Volver al inicio
-        </Link>
+        <BackHomeLink href="/#niveles" />
 
         {/* Contenido del nivel: depende de la URL, por eso va en Suspense */}
         <Suspense fallback={<LevelSkeleton />}>

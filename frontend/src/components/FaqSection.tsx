@@ -6,9 +6,10 @@ import { ChevronDown, Sparkles } from "lucide-react";
 /**
  * FaqSection: sección "Preguntas Frecuentes" (acordeón).
  *
- * Cada pregunta es una tarjeta celeste con texto azul y flecha; al pulsarla se
- * despliega la respuesta con una animación suave y la flecha gira. Solo hay
- * una abierta a la vez.
+ * Diseño de referencia del propietario: tarjetas blancas con sombra suave sobre
+ * un fondo cálido, pregunta en gris oscuro y flecha azul. Al pulsarla se
+ * despliega la respuesta, separada por una línea fina, con una animación suave,
+ * y la flecha gira. Solo hay una abierta a la vez.
  *
  * Las respuestas describen la plataforma tal como funciona hoy (autoaprendizaje
  * por niveles A1–C2, Método de los 4 Elementos, registro gratuito y prueba de
@@ -39,8 +40,11 @@ const faqs = [
 export default function FaqSection() {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
+  // Fondo cálido muy suave a todo lo ancho, para que las tarjetas blancas
+  // resalten (diseño de referencia).
   return (
-    <section id="preguntas" className="mx-auto max-w-[800px] px-6 py-16 md:py-20">
+    <section id="preguntas" className="bg-[#fbfaf6]">
+      <div className="mx-auto max-w-[900px] px-6 py-16 md:py-20">
       {/* Encabezado */}
       <div className="text-center">
         <p className="inline-flex w-fit items-center gap-2 rounded-full bg-[#e8f0fe] px-4 py-2">
@@ -61,7 +65,7 @@ export default function FaqSection() {
       </div>
 
       {/* Acordeón */}
-      <div className="mt-12 flex flex-col gap-5">
+      <div className="mt-12 flex flex-col gap-6">
         {faqs.map(({ q, a }, i) => {
           const open = openIndex === i;
           const buttonId = `faq-pregunta-${i}`;
@@ -70,7 +74,7 @@ export default function FaqSection() {
           return (
             <div
               key={q}
-              className="rounded-2xl bg-[#dbe8fd] shadow-[0_6px_18px_rgba(30,58,138,0.10)] transition-shadow duration-200 [&:hover]:shadow-[0_8px_22px_rgba(30,58,138,0.16)]"
+              className="overflow-hidden rounded-2xl bg-white shadow-[0_2px_14px_rgba(15,23,42,0.06)] transition-shadow duration-200 [&:hover]:shadow-[0_6px_22px_rgba(15,23,42,0.10)]"
             >
               <h3>
                 <button
@@ -79,22 +83,23 @@ export default function FaqSection() {
                   aria-expanded={open}
                   aria-controls={panelId}
                   onClick={() => setOpenIndex(open ? null : i)}
-                  className="flex w-full items-center justify-between gap-4 rounded-2xl px-6 py-6 text-left sm:px-8"
+                  className="flex w-full items-center justify-between gap-4 px-6 py-6 text-left sm:px-7"
                 >
-                  <span className="font-[family-name:var(--font-inter)] text-base font-bold text-[#233a8b] sm:text-lg">
+                  <span className="font-[family-name:var(--font-inter)] text-base font-semibold text-slate-900 sm:text-[17px]">
                     {q}
                   </span>
                   <ChevronDown
                     className={`h-5 w-5 shrink-0 text-[#233a8b] transition-transform duration-300 ${
                       open ? "rotate-180" : ""
                     }`}
-                    strokeWidth={2.6}
+                    strokeWidth={2.4}
                     aria-hidden="true"
                   />
                 </button>
               </h3>
 
-              {/* Respuesta: se despliega animando la altura (grid 0fr -> 1fr) */}
+              {/* Respuesta: se despliega animando la altura (grid 0fr -> 1fr),
+                  separada de la pregunta por una línea fina. */}
               <div
                 id={panelId}
                 role="region"
@@ -105,12 +110,15 @@ export default function FaqSection() {
                 }`}
               >
                 <div className="overflow-hidden">
-                  <p className="px-6 pb-6 text-[15px] leading-7 text-slate-700 sm:px-8">{a}</p>
+                  <div className="border-t border-slate-100 px-6 pb-7 pt-5 sm:px-7">
+                    <p className="text-[15px] leading-7 text-slate-600">{a}</p>
+                  </div>
                 </div>
               </div>
             </div>
           );
         })}
+      </div>
       </div>
     </section>
   );

@@ -1,6 +1,5 @@
-import Link from "next/link";
 import type { ReactNode } from "react";
-import { ArrowLeft } from "lucide-react";
+import BackHomeLink from "@/components/BackHomeLink";
 import SiteNavbar from "@/components/SiteNavbar";
 
 /**
@@ -25,13 +24,7 @@ export function LegalPage({
     <>
       <SiteNavbar />
       <article className="mx-auto max-w-3xl px-6 pb-20 pt-8">
-        <Link
-          href="/"
-          className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 transition-colors hover:text-brand-700"
-        >
-          <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-          Volver al inicio
-        </Link>
+        <BackHomeLink />
 
         <h1 className="mt-6 font-[family-name:var(--font-inter)] text-3xl font-bold text-[#0e1c4e] sm:text-4xl">
           {title}

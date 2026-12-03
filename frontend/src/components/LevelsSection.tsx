@@ -27,7 +27,12 @@ import { levels } from "@/lib/levels";
 const cardClass =
   "flex shrink-0 basis-full snap-start flex-col rounded-xl border border-transparent bg-white p-4 shadow-[0_1px_3px_rgba(15,23,42,0.08)] transition-shadow duration-200 sm:basis-[calc(50%-12px)] lg:basis-[calc(33.333%-16px)] [&:hover]:border-slate-200 [&:hover]:shadow-[0_0_2px_rgba(15,23,42,0.35),0_3px_8px_rgba(15,23,42,0.22)] active:border-slate-200 active:shadow-[0_0_2px_rgba(15,23,42,0.35),0_3px_8px_rgba(15,23,42,0.22)]";
 
-/** Botón circular de flecha del carrusel. `className` decide dónde se ve. */
+/**
+ * Botón circular de flecha del carrusel, con el mismo estilo que el icono de
+ * usuario de la barra móvil: círculo con degradado celeste → azul, borde
+ * blanco, brillo arriba y una sombra que lo hace sobresalir. `className`
+ * decide dónde se ve (a los lados o debajo del carrusel).
+ */
 function ArrowButton({
   direction,
   disabled,
@@ -46,9 +51,9 @@ function ArrowButton({
       onClick={onClick}
       disabled={disabled}
       aria-label={direction === "prev" ? "Nivel anterior" : "Nivel siguiente"}
-      className={`h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#1d6fd6] text-white shadow-[0_4px_12px_rgba(15,23,42,0.22)] transition-all hover:bg-[#0d3e92] disabled:cursor-not-allowed disabled:opacity-35 disabled:hover:bg-[#1d6fd6] ${className}`}
+      className={`h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[linear-gradient(145deg,#38bdf8_0%,#1d6fd6_55%,#154fb0_100%)] text-white shadow-[0_5px_12px_rgba(15,23,42,0.35),inset_0_1px_0_rgba(255,255,255,0.4)] ring-2 ring-white transition-transform duration-200 hover:scale-105 active:scale-95 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:scale-100 ${className}`}
     >
-      <Icon className="h-5 w-5" strokeWidth={2.6} aria-hidden="true" />
+      <Icon className="h-5 w-5" strokeWidth={3} aria-hidden="true" />
     </button>
   );
 }

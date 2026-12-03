@@ -1,5 +1,12 @@
 import type { Metadata } from "next";
-import { Montserrat, Caveat, Poppins, Inter, Plus_Jakarta_Sans } from "next/font/google";
+import {
+  Montserrat,
+  Caveat,
+  Poppins,
+  Inter,
+  Plus_Jakarta_Sans,
+  DM_Serif_Display,
+} from "next/font/google";
 import "./globals.css";
 import Footer from "@/components/Footer";
 import HelpButton from "@/components/HelpButton";
@@ -42,6 +49,14 @@ const inter = Inter({
   weight: ["600", "700", "800"],
 });
 
+// DM Serif Display: serif elegante para los títulos de las tarjetas de
+// "Cómo funciona" (solo existe en peso 400).
+const dmSerif = DM_Serif_Display({
+  variable: "--font-dm-serif",
+  subsets: ["latin"],
+  weight: "400",
+});
+
 export const metadata: Metadata = {
   title: "English Assistant | Aprende inglés a tu ritmo",
   description:
@@ -52,7 +67,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="es"
-      className={`${montserrat.variable} ${caveat.variable} ${poppins.variable} ${inter.variable} ${jakarta.variable} h-full antialiased`}
+      className={`${montserrat.variable} ${caveat.variable} ${poppins.variable} ${inter.variable} ${jakarta.variable} ${dmSerif.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">
         {/*
@@ -61,8 +76,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         */}
         <AuthProvider>
           {/*
-            Cada página aporta su propia barra: la home usa la navbar del hero;
-            el dashboard, DashboardBar; login/registro, el panel de AuthShell.
+            Cada página aporta su propia barra: las páginas públicas (home,
+            niveles, legales, login y registro) usan SiteNavbar; el dashboard,
+            DashboardBar.
             El Footer y el botón de ayuda sí son globales.
           */}
           <main className="flex-1">{children}</main>

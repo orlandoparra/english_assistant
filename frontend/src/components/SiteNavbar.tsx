@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import {
   CircleHelp,
   Home,
@@ -23,14 +23,18 @@ import {
  * a esa sección).
  *
  * - Escritorio (lg+): enlaces centrados y botón "Login" a la derecha.
- * - Móvil y tablet: botón de menú (hamburguesa) que despliega los enlaces
+ * - Móvil y tablet: un icono redondo de usuario (lleva a /login) en lugar del
+ *   botón "Login", y un botón de menú (hamburguesa) que despliega los enlaces
  *   debajo de la barra. El menú se cierra al elegir un enlace o con Escape.
- *   En pantallas muy pequeñas "Login" pasa al menú para que la barra no se
- *   desborde.
+ *
+ * - Fija arriba al hacer scroll (sticky) en todas las páginas, con una sombra
+ *   que aparece al desplazarse. Debe renderizarse fuera de cualquier sección
+ *   (p. ej. directamente en page.tsx), porque una barra sticky solo queda fija
+ *   dentro de su contenedor.
  *
  * `active` marca el ítem resaltado; si se omite, ninguno queda activo.
  *
- * Client component: necesita estado para abrir y cerrar el menú móvil.
+ * Client component: necesita estado para el menú móvil y la sombra al scroll.
  */
 
 export type NavKey = "inicio" | "nosotros" | "niveles" | "elementos" | "preguntas" | "contacto";
@@ -44,12 +48,35 @@ const navItems: { key: NavKey; icon: typeof Home; label: string; href: string }[
   { key: "contacto", icon: Mail, label: "Contacto", href: "/#contacto" },
 ];
 
-/** Estilo del botón "Login" (blanco 3D con texto azul). */
+/**
+ * Estilo del botón "Login" (blanco 3D con texto azul).
+ * No incluye `display` (inline-flex): si lo incluyera, anularía el `hidden`
+ * que oculta el botón en celular y tablet, y el botón seguiría visible.
+ */
 const loginClass =
-  "inline-flex flex-shrink-0 items-center justify-center gap-2 rounded-xl bg-[linear-gradient(180deg,#ffffff_0%,#eef2fb_100%)] px-6 py-3 text-[15px] font-semibold text-[#1d54d8] shadow-[0_4px_14px_rgba(14,28,78,0.25),inset_0_1px_0_#ffffff] ring-1 ring-inset ring-black/5 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_8px_22px_rgba(14,28,78,0.35),inset_0_1px_0_#ffffff]";
+  "flex-shrink-0 items-center justify-center gap-2 rounded-xl bg-[linear-gradient(180deg,#ffffff_0%,#eef2fb_100%)] px-6 py-3 text-[15px] font-semibold text-[#1d54d8] shadow-[0_4px_14px_rgba(14,28,78,0.25),inset_0_1px_0_#ffffff] ring-1 ring-inset ring-black/5 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_8px_22px_rgba(14,28,78,0.35),inset_0_1px_0_#ffffff]";
 
-export default function SiteNavbar({ active }: { active?: NavKey }) {
+export default function SiteNavbar({
+  active,
+  scale,
+}: {
+  active?: NavKey;
+  /** Zoom de la barra (p. ej. 0.88 en la home, para igualar el hero). */
+  scale?: number;
+}) {
   const [menuOpen, setMenuOpen] = useState(false);
+  // Id único para el degradado del icono de usuario (evita choques de ids).
+  const gradientId = `user-grad-${useId().replace(/:/g, "")}`;
+  // true cuando la página ya se desplazó: la barra gana sombra para
+  // distinguirse del contenido que pasa por debajo.
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   // Cerrar el menú móvil con la tecla Escape.
   useEffect(() => {
@@ -64,7 +91,14 @@ export default function SiteNavbar({ active }: { active?: NavKey }) {
   const closeMenu = () => setMenuOpen(false);
 
   return (
-    <div className="relative w-full bg-[#0e1c4e]">
+    // Fija arriba al hacer scroll (sticky). z-50 la deja por encima de las
+    // secciones; la ventana de bienvenida usa z-[100] y queda por encima.
+    <div
+      className={`sticky top-0 z-50 w-full bg-[#0e1c4e] transition-shadow duration-300 ${
+        scrolled ? "shadow-[0_6px_20px_rgba(14,28,78,0.35)]" : ""
+      }`}
+      style={scale ? { zoom: scale } : undefined}
+    >
       <nav className="mx-auto flex max-w-[1600px] items-center gap-4 px-5 py-4 sm:gap-6 sm:px-8">
         {/* Logo: monograma "EA" + divisor + "ENGLISH ASSISTANT" */}
         <Link
@@ -118,11 +152,46 @@ export default function SiteNavbar({ active }: { active?: NavKey }) {
           ))}
         </ul>
 
-        {/* Botón "Login" en la barra (oculto en pantallas muy pequeñas,
-            donde va dentro del menú) */}
-        <Link href="/login" className={`ml-auto hidden sm:inline-flex lg:ml-0 ${loginClass}`}>
+        {/* Botón "Login" (solo escritorio) */}
+        <Link href="/login" className={`hidden lg:inline-flex ${loginClass}`}>
           <User className="h-[18px] w-[18px] text-[#1d54d8]" strokeWidth={2.6} aria-hidden="true" />
           Login
+        </Link>
+
+        {/* Icono de usuario (móvil y tablet), en lugar del botón "Login":
+            círculo con degradado de la marca, borde blanco y una sombra que
+            lo hace sobresalir, con la silueta blanca de usuario dentro. Sin
+            la "colita" de burbuja, para no confundirse con WhatsApp. */}
+        <Link
+          href="/login"
+          onClick={closeMenu}
+          aria-label="Iniciar sesión"
+          title="Iniciar sesión"
+          className="ml-auto flex h-10 w-10 flex-shrink-0 items-center justify-center transition-transform duration-200 hover:scale-105 active:scale-95 lg:hidden"
+        >
+          <svg
+            viewBox="0 0 40 40"
+            className="h-9 w-9 drop-shadow-[0_4px_5px_rgba(0,0,0,0.5)]"
+            aria-hidden="true"
+          >
+            <defs>
+              <linearGradient id={gradientId} x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stopColor="#38bdf8" />
+                <stop offset="55%" stopColor="#1d6fd6" />
+                <stop offset="100%" stopColor="#154fb0" />
+              </linearGradient>
+            </defs>
+            {/* Borde blanco */}
+            <circle cx="20" cy="20" r="18.5" fill="#ffffff" />
+            {/* Relleno de color */}
+            <circle cx="20" cy="20" r="15.8" fill={`url(#${gradientId})`} />
+            {/* Silueta de usuario */}
+            <circle cx="20" cy="15.6" r="4.6" fill="#ffffff" />
+            <path
+              d="M11.6 28c0-4.1 3.8-7 8.4-7s8.4 2.9 8.4 7v.5a.9.9 0 0 1-.9.9H12.5a.9.9 0 0 1-.9-.9z"
+              fill="#ffffff"
+            />
+          </svg>
         </Link>
 
         {/* Botón de menú (móvil y tablet) */}
@@ -132,7 +201,7 @@ export default function SiteNavbar({ active }: { active?: NavKey }) {
           aria-expanded={menuOpen}
           aria-controls="menu-movil"
           aria-label={menuOpen ? "Cerrar menú" : "Abrir menú"}
-          className="ml-auto flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-xl text-white ring-1 ring-inset ring-white/20 transition-colors hover:bg-white/10 sm:ml-0 lg:hidden"
+          className="mr-2 flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-xl text-white ring-1 ring-inset ring-white/20 transition-colors hover:bg-white/10 sm:mr-3 lg:hidden"
         >
           {menuOpen ? (
             <X className="h-6 w-6" strokeWidth={2.4} aria-hidden="true" />
@@ -167,12 +236,6 @@ export default function SiteNavbar({ active }: { active?: NavKey }) {
             </li>
           ))}
         </ul>
-
-        {/* "Login" dentro del menú en pantallas muy pequeñas */}
-        <Link href="/login" onClick={closeMenu} className={`mt-4 flex w-full sm:hidden ${loginClass}`}>
-          <User className="h-[18px] w-[18px] text-[#1d54d8]" strokeWidth={2.6} aria-hidden="true" />
-          Login
-        </Link>
       </div>
     </div>
   );

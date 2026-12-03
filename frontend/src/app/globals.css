@@ -13,6 +13,13 @@
   --font-display: var(--font-poppins); /* títulos (clase font-display) */
 }
 
+/* La barra de navegación queda fija arriba (sticky). Al saltar a una sección
+   con un enlace (#niveles, #preguntas...), se deja este margen para que el
+   título de la sección no quede tapado por la barra. */
+html {
+  scroll-padding-top: 5.5rem;
+}
+
 body {
   background: #ffffff;
   color: #0f172a;
