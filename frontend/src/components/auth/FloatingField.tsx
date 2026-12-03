@@ -121,6 +121,19 @@ export default function FloatingField({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  // Cuando el formulario vacía el campo (p. ej. tras iniciar sesión, porque
+  // Next conserva la página oculta en lugar de desmontarla), se vuelve a ocultar
+  // la contraseña y se olvida el autocompletado. Se ajusta durante el render,
+  // que es el patrón de React para derivar estado de un cambio en las props.
+  const [prevValue, setPrevValue] = useState(value);
+  if (value !== prevValue) {
+    setPrevValue(value);
+    if (value === "") {
+      setShow(false);
+      setAutofilled(false);
+    }
+  }
+
   // La etiqueta se eleva y el fondo se tiñe si el campo tiene contenido, está
   // enfocado o fue autocompletado por el navegador.
   const floated = value.length > 0 || autofilled;

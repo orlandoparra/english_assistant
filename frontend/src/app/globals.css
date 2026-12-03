@@ -75,3 +75,60 @@ input::-ms-clear {
 .animate-error-pop {
   animation: error-pop 0.18s ease-out;
 }
+
+/* Ventana de bienvenida tras crear la cuenta (WelcomeModal). */
+@keyframes modal-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modal-pop {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes check-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.animate-modal-fade {
+  animation: modal-fade 0.25s ease-out;
+}
+
+.animate-modal-pop {
+  animation: modal-pop 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-check-pop {
+  animation: check-pop 0.5s ease-out 0.15s both;
+}
+
+/* Sin animaciones para quien las desactivó en su sistema. */
+@media (prefers-reduced-motion: reduce) {
+  .animate-modal-fade,
+  .animate-modal-pop,
+  .animate-check-pop,
+  .animate-error-pop {
+    animation: none;
+  }
+}

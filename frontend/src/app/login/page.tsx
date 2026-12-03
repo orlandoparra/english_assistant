@@ -119,6 +119,16 @@ export default function LoginPage() {
         { email: values.email, password: values.password },
         remember,
       );
+      // Con Cache Components, Next conserva esta página oculta (Activity) en
+      // lugar de desmontarla, así que su estado sobrevive a la navegación. Se
+      // limpia aquí para que, tras cerrar sesión, el formulario aparezca vacío
+      // y el botón activo (no "Iniciando Sesión…").
+      setValues({ email: "", password: "" });
+      setRemember(false);
+      setErrors({});
+      setBalloonField(null);
+      setForgotNotice(null);
+      setSubmitting(false);
       router.push("/dashboard");
     } catch (error) {
       setFormError(mapBackendError(error));

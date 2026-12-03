@@ -21,7 +21,7 @@
  *    `status === null` -> mensaje de conexión (7.1, 7.3).
  */
 
-import { useState, type FormEvent } from "react";
+import { useCallback, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ArrowLeft, ArrowRight } from "lucide-react";
@@ -30,6 +30,7 @@ import FloatingField from "@/components/auth/FloatingField";
 import FloatingSelect from "@/components/auth/FloatingSelect";
 import CompletionMeter from "@/components/auth/CompletionMeter";
 import PasswordChecklist from "@/components/auth/PasswordChecklist";
+import WelcomeModal from "@/components/auth/WelcomeModal";
 import { LEVEL_OPTIONS } from "@/components/auth/LevelSelect";
 import { useAuth } from "@/context/AuthContext";
 import { ApiError, type EnglishLevel } from "@/lib/api";
@@ -92,6 +93,15 @@ export default function RegisterPage() {
   // Autorización de Términos y Política de Privacidad (obligatoria).
   const [acceptedTerms, setAcceptedTerms] = useState(false);
   const [termsError, setTermsError] = useState(false);
+  // Datos de la ventana de bienvenida (null = cerrada). Se guardan aparte
+  // porque el formulario se vacía en cuanto la cuenta se crea.
+  const [welcome, setWelcome] = useState<{ firstName: string; level: string } | null>(null);
+
+  /** Cierra la bienvenida y entra al panel (la sesión ya está iniciada). */
+  const goToDashboard = useCallback(() => {
+    setWelcome(null);
+    router.push(DASHBOARD_ROUTE);
+  }, [router]);
 
   /**
    * Actualiza el valor de un campo y quita su mensaje de error mientras el
@@ -176,8 +186,23 @@ export default function RegisterPage() {
         // "Recordarme" en el registro; esa preferencia vive en la página de login).
         false,
       );
-      // Navegación a la Zona_Autenticada tras el éxito (Requirement 5.3).
-      router.push(DASHBOARD_ROUTE);
+      // Con Cache Components, Next conserva esta página oculta (Activity) en
+      // lugar de desmontarla, así que su estado sobrevive a la navegación. Se
+      // limpia aquí para que, tras cerrar sesión, el formulario aparezca vacío,
+      // la casilla sin marcar y el botón activo (no "Creando Cuenta…").
+      setValues(INITIAL_VALUES);
+      setErrors({});
+      setBalloonField(null);
+      setEmailSuggestion(null);
+      setAcceptedTerms(false);
+      setTermsError(false);
+      setSubmitting(false);
+      // Ventana de bienvenida. Desde ella se navega a la Zona_Autenticada
+      // (Requirement 5.3) con el botón "Ir a mi panel".
+      setWelcome({
+        firstName: toTitleCase(values.first_name.trim()),
+        level: values.english_level,
+      });
     } catch (error) {
       setFormError(mapRegisterError(error));
       setSubmitting(false);
@@ -355,6 +380,14 @@ export default function RegisterPage() {
           </Link>
         </p>
       </div>
+
+      {welcome && (
+        <WelcomeModal
+          firstName={welcome.firstName}
+          level={welcome.level}
+          onContinue={goToDashboard}
+        />
+      )}
     </AuthShell>
   );
 }
