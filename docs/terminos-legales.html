@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Soporte legal · English Assistant</title>
+  <style>
+    :root {
+      --azul-900: #0b2d6b;
+      --azul-700: #1565a6;
+      --azul-500: #1d6fd6;
+      --tinta: #0f172a;
+      --gris: #5f6080;
+      --suave: #f0f7ff;
+      --ok: #16a34a;
+      --mal: #dc2626;
+      --borde: #e2e8f0;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: "Segoe UI", system-ui, sans-serif; color: var(--tinta); line-height: 1.65; background: #eef2f7; }
+
+    header {
+      position: relative; overflow: hidden; text-align: center;
+      background: linear-gradient(135deg, #0b2d6b 0%, #1d6fd6 70%, #38bdf8 130%);
+      color: #fff; padding: 48px 24px;
+    }
+    .brand { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+    .brand .divider { width: 1px; height: 34px; background: rgba(255,255,255,0.3); }
+    .brand .txt { display: flex; flex-direction: column; line-height: 1.05; text-align: left; }
+    .brand .txt .t1 { font-size: 1.1rem; font-weight: 600; letter-spacing: 0.18em; }
+    .brand .txt .t2 { font-size: 1.1rem; font-weight: 700; color: rgba(255,255,255,0.9); }
+    header h1 { margin: 0 0 6px; font-size: 1.7rem; }
+    header p { margin: 0; opacity: 0.92; }
+    header .meta { margin-top: 10px; font-size: 0.85rem; opacity: 0.85; }
+
+    main { max-width: 980px; margin: 0 auto; padding: 8px 20px 40px; }
+    .modulo { background: #fff; border-radius: 18px; box-shadow: 0 10px 30px rgba(11,45,107,0.08); padding: 28px 30px; margin: 28px 0; }
+    .modulo > h2 { margin: 0 0 18px; padding-bottom: 10px; border-bottom: 2px solid var(--azul-500); font-size: 1.35rem; color: var(--azul-700); }
+    h3 { margin: 22px 0 8px; font-size: 1.05rem; color: var(--azul-700); }
+    ul { padding-left: 22px; } li { margin: 5px 0; }
+
+    .indice ol { columns: 2; column-gap: 32px; margin: 0; padding-left: 22px; }
+    .indice a { color: var(--azul-700); text-decoration: none; }
+    .indice a:hover { text-decoration: underline; }
+
+    .banner { border-radius: 12px; padding: 14px 18px; margin: 14px 0; }
+    .banner.amarillo { background: #fffbeb; border-left: 4px solid #f59e0b; color: #92400e; }
+    .banner.azul { background: var(--suave); border-left: 4px solid var(--azul-500); }
+    .banner.verde { background: #f0fdf4; border-left: 4px solid var(--ok); color: #14532d; }
+
+    .norma { border: 1px solid var(--borde); border-radius: 12px; padding: 16px 20px; margin: 14px 0; background: #fbfcfe; }
+    .norma h4 { margin: 0 0 4px; color: var(--azul-900); font-size: 1rem; }
+    .norma .que { margin: 0 0 8px; font-size: 0.85rem; color: var(--gris); }
+
+    table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 0.92rem; }
+    th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--borde); vertical-align: top; }
+    th { background: var(--suave); color: var(--azul-700); }
+    .si { color: var(--ok); font-weight: 600; } .no { color: var(--mal); font-weight: 600; }
+    code { background: #f1f5f9; padding: 1px 6px; border-radius: 4px; font-family: Consolas, monospace; font-size: 0.88em; }
+    a { color: var(--azul-700); }
+
+    .glosario dt { font-weight: 700; color: var(--azul-900); margin-top: 10px; }
+    .glosario dd { margin: 2px 0 0 0; color: #334155; }
+
+    footer { background: #0a2540; color: #94a3b8; padding: 28px 24px; }
+    footer .wrap { max-width: 980px; margin: 0 auto; text-align: center; font-size: 0.85rem; }
+
+    @media (max-width: 680px) { .indice ol { columns: 1; } .modulo { padding: 22px 18px; } }
+    @media print {
+      body { background: #fff; }
+      header { background: #0b2d6b !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .modulo { box-shadow: none; border: 1px solid var(--borde); break-inside: avoid-page; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <svg width="52" height="34" viewBox="0 0 270 160" role="img" aria-label="English Assistant">
+        <polygon points="0,0 128,0 109,28 0,28" fill="#ffffff" />
+        <path d="M0,67 L103,67 L84,95 L28,95 L28,130 L128,130 L109,160 L0,160 Z" fill="#ffffff" />
+        <polygon points="165,0 200,0 118,160 83,160" fill="#7dd3fc" />
+        <polygon points="165,0 200,0 265,160 230,160" fill="#ffffff" />
+      </svg>
+      <span class="divider"></span>
+      <span class="txt"><span class="t1">English</span><span class="t2">Assistant</span></span>
+    </div>
+    <h1>Soporte legal: Términos y Protección de Datos</h1>
+    <p>Qué exige la ley colombiana, qué hace la plataforma para cumplirla y dónde está cada cosa</p>
+    <div class="meta">Versión de los documentos: <b>2026-12-02</b> · Última actualización de este soporte: 2 de diciembre de 2026</div>
+  </header>
+
+  <main>
+
+    <section class="modulo">
+      <div class="banner amarillo">
+        <b>Importante:</b> este documento es una guía de apoyo redactada a partir de la normativa
+        oficial y del funcionamiento real de la plataforma. <b>No es asesoría legal.</b> Antes de
+        usar English Assistant con fines comerciales, conviene que un abogado revise los textos.
+        Las leyes pueden cambiar: verifica siempre la versión vigente en las fuentes oficiales
+        enlazadas al final.
+      </div>
+      <nav class="indice" aria-label="Índice">
+        <h3 style="margin-top:0">Índice</h3>
+        <ol>
+          <li><a href="#resumen">Resumen en una página</a></li>
+          <li><a href="#normas">Las normas que aplican</a></li>
+          <li><a href="#principios">Principios del tratamiento de datos</a></li>
+          <li><a href="#autorizacion">La autorización del usuario</a></li>
+          <li><a href="#derechos">Derechos del usuario y plazos</a></li>
+          <li><a href="#politica">Contenido obligatorio de la política</a></li>
+          <li><a href="#rnbd">Registro ante la SIC</a></li>
+          <li><a href="#menores">Menores de edad</a></li>
+          <li><a href="#seguridad">Seguridad de los datos</a></li>
+          <li><a href="#sanciones">Sanciones</a></li>
+          <li><a href="#terminos">Términos de Uso</a></li>
+          <li><a href="#cookies">Cookies y almacenamiento</a></li>
+          <li><a href="#donde">Dónde está cada cosa en el proyecto</a></li>
+          <li><a href="#cambios">Cuándo hay que actualizar</a></li>
+          <li><a href="#pendientes">Pendientes y recomendaciones</a></li>
+          <li><a href="#glosario">Glosario</a></li>
+          <li><a href="#historial">Historial de cambios</a></li>
+          <li><a href="#fuentes">Fuentes oficiales</a></li>
+        </ol>
+      </nav>
+    </section>
+
+    <!-- 1 -->
+    <section class="modulo" id="resumen">
+      <h2>1. Resumen en una página</h2>
+      <ul>
+        <li><b>¿La ley me aplica aunque no sea una empresa?</b> Sí. La Ley 1581 de 2012 aplica a
+          cualquier persona, natural o jurídica, que guarde datos personales en una base de datos en
+          Colombia. English Assistant guarda nombre, apellido y correo de sus usuarios.</li>
+        <li><b>¿Quién es el responsable?</b> Orlando Parra Vargas, persona natural, como
+          <i>Responsable del Tratamiento</i>.</li>
+        <li><b>¿Qué necesito obligatoriamente?</b> (1) Una <b>Política de Tratamiento de Datos
+          Personales</b> publicada, (2) pedir la <b>autorización</b> del usuario antes de guardar sus
+          datos y (3) <b>conservar la prueba</b> de esa autorización.</li>
+        <li><b>¿Lo cumple hoy la plataforma?</b> Sí: la política está en <code>/privacidad</code>, el
+          registro tiene una casilla de aceptación obligatoria y el servidor guarda la fecha y la
+          versión aceptadas.</li>
+        <li><b>¿Debo registrar la base de datos ante la SIC?</b> No, mientras seas persona natural.
+          Desde el Decreto 090 de 2018 esa obligación es solo para empresas grandes y entidades
+          públicas.</li>
+        <li><b>¿Y los Términos de Uso?</b> No los exige una ley específica, pero se recomiendan: fijan
+          las reglas de uso y limitan tu responsabilidad. Están en <code>/terminos</code>.</li>
+      </ul>
+    </section>
+
+    <!-- 2 -->
+    <section class="modulo" id="normas">
+      <h2>2. Las normas que aplican</h2>
+
+      <div class="norma">
+        <h4>Constitución Política, artículo 15 (Habeas Data)</h4>
+        <p class="que">El origen de todo</p>
+        <p>Reconoce el derecho de toda persona a conocer, actualizar y rectificar la información que
+          se haya recogido sobre ella en bases de datos. De aquí nace la protección de datos en
+          Colombia.</p>
+      </div>
+
+      <div class="norma">
+        <h4>Ley Estatutaria 1581 de 2012</h4>
+        <p class="que">Régimen general de protección de datos personales</p>
+        <p>Es la ley principal. Define qué es un dato personal, fija los principios para tratarlos,
+          los derechos de los titulares, los deberes de quien los guarda, el procedimiento de
+          consultas y reclamos, y las sanciones. La autoridad que la vigila es la
+          <b>Superintendencia de Industria y Comercio (SIC)</b>.</p>
+      </div>
+
+      <div class="norma">
+        <h4>Decreto 1377 de 2013</h4>
+        <p class="que">Reglamenta parcialmente la Ley 1581</p>
+        <p>Baja la ley a la práctica: cómo pedir la autorización, cómo <b>conservar su prueba</b>, qué
+          debe contener la Política de Tratamiento, y cómo atender las solicitudes de los usuarios.
+          Hoy está compilado en el Decreto Único Reglamentario 1074 de 2015 (Sector Comercio,
+          Industria y Turismo).</p>
+      </div>
+
+      <div class="norma">
+        <h4>Decreto 090 de 2018</h4>
+        <p class="que">Registro Nacional de Bases de Datos</p>
+        <p>Redujo quiénes deben inscribir sus bases de datos ante la SIC. Quedan obligadas las
+          sociedades y entidades sin ánimo de lucro con activos superiores a 100.000 UVT y las
+          personas jurídicas de naturaleza pública. <b>Las personas naturales quedaron fuera.</b></p>
+      </div>
+    </section>
+
+    <!-- 3 -->
+    <section class="modulo" id="principios">
+      <h2>3. Principios del tratamiento de datos</h2>
+      <p>La Ley 1581 (artículo 4) fija principios que deben cumplirse siempre. Así los aplica la
+        plataforma:</p>
+      <table>
+        <tr><th>Principio</th><th>Qué significa</th><th>Cómo lo cumple English Assistant</th></tr>
+        <tr><td>Legalidad</td><td>El tratamiento debe seguir la ley.</td><td>Política y Términos redactados según la Ley 1581 y el Decreto 1377.</td></tr>
+        <tr><td>Finalidad</td><td>Los datos se usan para un fin legítimo e informado.</td><td>La política explica para qué se usa cada dato (cuenta, sesión, nivel, recuperación).</td></tr>
+        <tr><td>Libertad</td><td>Solo con autorización previa, expresa e informada.</td><td>Casilla obligatoria sin marcar por defecto en el registro.</td></tr>
+        <tr><td>Veracidad</td><td>Los datos deben ser ciertos y actualizados.</td><td>Los Términos piden información verdadera; el usuario puede pedir corrección.</td></tr>
+        <tr><td>Transparencia</td><td>El titular puede saber qué datos suyos hay.</td><td>Derecho de consulta explicado en la política, con correo de contacto.</td></tr>
+        <tr><td>Acceso y circulación restringida</td><td>Solo acceden personas autorizadas.</td><td>No se venden ni se comparten datos con terceros.</td></tr>
+        <tr><td>Seguridad</td><td>Medidas técnicas para evitar pérdida o acceso indebido.</td><td>Contraseñas con hash Argon2, tokens que caducan, enlaces de un solo uso.</td></tr>
+        <tr><td>Confidencialidad</td><td>Quien trata los datos guarda reserva.</td><td>Ni el administrador puede ver las contraseñas.</td></tr>
+      </table>
+    </section>
+
+    <!-- 4 -->
+    <section class="modulo" id="autorizacion">
+      <h2>4. La autorización del usuario</h2>
+      <p>La ley exige que el titular autorice el tratamiento de sus datos de forma <b>previa</b>
+        (antes de guardarlos), <b>expresa</b> (con una acción clara, no por silencio) e
+        <b>informada</b> (sabiendo para qué se usarán). La SIC ha recordado que el silencio no
+        puede tomarse como autorización.</p>
+
+      <h3>Cómo se cumple en la plataforma</h3>
+      <ul>
+        <li>El formulario de registro tiene una <b>casilla sin marcar</b> con el texto: «Acepto los
+          Términos de Uso y autorizo el tratamiento de mis datos según la Política de Privacidad».
+          Los dos documentos están enlazados.</li>
+        <li>Si no se marca, la cuenta <b>no se crea</b>. Lo comprueba el navegador y también el
+          servidor, de modo que no se puede saltar llamando a la API directamente.</li>
+      </ul>
+
+      <h3>Prueba de la autorización</h3>
+      <p>El Decreto 1377 obliga a conservar prueba de la autorización para poder mostrarla si el
+        usuario o la SIC la piden. Al crear cada cuenta, el servidor guarda en la tabla de usuarios:</p>
+      <table>
+        <tr><th>Columna</th><th>Qué guarda</th></tr>
+        <tr><td><code>terms_accepted_at</code></td><td>Fecha y hora (UTC) de la aceptación. La pone el servidor, no el navegador, para que no se pueda falsear.</td></tr>
+        <tr><td><code>terms_version</code></td><td>Versión de los documentos aceptada (hoy <code>2026-12-02</code>).</td></tr>
+      </table>
+      <div class="banner azul">Las cuentas creadas antes de existir la casilla tendrían estas columnas
+        vacías. A la fecha de este documento la base de datos no tiene usuarios, así que no hay
+        cuentas en esa situación.</div>
+    </section>
+
+    <!-- 5 -->
+    <section class="modulo" id="derechos">
+      <h2>5. Derechos del usuario y plazos</h2>
+      <p>El titular de los datos tiene derecho a (Ley 1581, artículo 8):</p>
+      <ul>
+        <li>Conocer, actualizar y rectificar sus datos.</li>
+        <li>Pedir prueba de la autorización que dio.</li>
+        <li>Ser informado del uso que se da a sus datos.</li>
+        <li>Revocar la autorización y pedir que se borren sus datos.</li>
+        <li>Acceder gratis a sus datos.</li>
+        <li>Quejarse ante la SIC.</li>
+      </ul>
+
+      <h3>Plazos para responder</h3>
+      <table>
+        <tr><th>Tipo de solicitud</th><th>Ejemplo</th><th>Plazo máximo</th><th>Prórroga posible</th></tr>
+        <tr><td><b>Consulta</b> (art. 14)</td><td>«¿Qué datos míos tienen?»</td><td>10 días hábiles</td><td>5 días hábiles más, avisando el motivo</td></tr>
+        <tr><td><b>Reclamo</b> (art. 15)</td><td>«Corrijan / borren mis datos»</td><td>15 días hábiles</td><td>8 días hábiles más, avisando el motivo</td></tr>
+      </table>
+      <div class="banner verde"><b>Qué hacer en la práctica:</b> las solicitudes llegan a
+        <b>orlandov74@gmail.com</b>. Responde dentro del plazo, guarda el correo de respuesta y, si
+        piden borrar la cuenta, elimina su fila de la tabla <code>users</code> (y sus tokens de
+        recuperación).</div>
+    </section>
+
+    <!-- 6 -->
+    <section class="modulo" id="politica">
+      <h2>6. Contenido obligatorio de la Política de Tratamiento</h2>
+      <p>El Decreto 1377 (artículo 13) indica qué debe incluir la política. Así está cubierto en
+        <code>/privacidad</code>:</p>
+      <table>
+        <tr><th>Debe incluir</th><th>Dónde está en la política</th><th></th></tr>
+        <tr><td>Nombre o razón social, domicilio, correo y teléfono del responsable</td><td>Apartado 1</td><td class="si">Sí</td></tr>
+        <tr><td>Tratamiento al que se someten los datos y su finalidad</td><td>Apartados 2 y 3</td><td class="si">Sí</td></tr>
+        <tr><td>Derechos del titular</td><td>Apartado 6</td><td class="si">Sí</td></tr>
+        <tr><td>Persona o canal para atender consultas y reclamos</td><td>Apartado 7</td><td class="si">Sí</td></tr>
+        <tr><td>Procedimiento para ejercer los derechos</td><td>Apartado 7</td><td class="si">Sí</td></tr>
+        <tr><td>Fecha de entrada en vigencia</td><td>«Última actualización» al inicio</td><td class="si">Sí</td></tr>
+      </table>
+      <div class="banner amarillo"><b>Revisar:</b> la política indica el país (Colombia) pero no una
+        dirección física o ciudad de domicilio. Si un abogado lo considera necesario, añade tu
+        ciudad.</div>
+    </section>
+
+    <!-- 7 -->
+    <section class="modulo" id="rnbd">
+      <h2>7. Registro de la base de datos ante la SIC (RNBD)</h2>
+      <p><b>Hoy no es obligatorio.</b> El Registro Nacional de Bases de Datos solo lo deben hacer las
+        sociedades y entidades sin ánimo de lucro con activos superiores a 100.000 UVT y las
+        personas jurídicas públicas (Decreto 090 de 2018).</p>
+      <div class="banner azul">Si en el futuro creas una empresa (por ejemplo, una S.A.S.) para la
+        plataforma y sus activos superan ese tope, tendrías que inscribir la base de datos.
+        Además, el responsable pasaría a ser la empresa y habría que actualizar la política.</div>
+    </section>
+
+    <!-- 8 -->
+    <section class="modulo" id="menores">
+      <h2>8. Menores de edad</h2>
+      <p>La Ley 1581 (artículo 7) protege de forma especial los datos de niños, niñas y adolescentes:
+        su tratamiento está prohibido salvo datos de naturaleza pública, y la SIC admite su
+        tratamiento solo si respeta el interés superior del menor, sus derechos fundamentales y,
+        según su madurez, su derecho a ser escuchado, con autorización del representante legal.</p>
+      <p>Los Términos de Uso actuales dicen que un menor debe usar la plataforma con autorización de
+        su padre, madre o representante legal.</p>
+      <div class="banner amarillo"><b>Decisión pendiente:</b> si la plataforma no va dirigida a
+        menores, lo más sencillo y seguro es exigir ser mayor de 18 años. Si sí va dirigida a
+        menores, conviene asesoría legal, porque hacen falta requisitos adicionales.</div>
+    </section>
+
+    <!-- 9 -->
+    <section class="modulo" id="seguridad">
+      <h2>9. Seguridad de los datos</h2>
+      <p>El principio de seguridad exige medidas técnicas razonables. Lo que ya hace la plataforma:</p>
+      <ul>
+        <li><b>Contraseñas cifradas:</b> nunca se guardan tal como se escriben. Se guarda solo un
+          <i>hash</i> con el algoritmo Argon2, que no se puede revertir. Ni el administrador puede
+          conocer la contraseña de un usuario. Ver <code>docs/seguridad.html</code>.</li>
+        <li><b>Recuperación de contraseña:</b> los enlaces son de un solo uso, caducan en pocos
+          minutos y se guardan como hash.</li>
+        <li><b>Sesiones:</b> el token de acceso caduca a los 30 minutos y, al cambiar o restablecer la
+          contraseña, se cierran las sesiones anteriores.</li>
+        <li><b>Validación en el servidor:</b> el servidor revisa los datos aunque el navegador ya lo
+          haya hecho, para que no se pueda saltar.</li>
+      </ul>
+      <div class="banner amarillo"><b>Al publicar la plataforma:</b> usa HTTPS, cambia la
+        <code>SECRET_KEY</code> del backend por una clave larga y secreta, y haz copias de seguridad
+        de la base de datos.</div>
+    </section>
+
+    <!-- 10 -->
+    <section class="modulo" id="sanciones">
+      <h2>10. Sanciones</h2>
+      <p>La SIC puede imponer (Ley 1581, artículo 23) multas de hasta <b>2.000 salarios mínimos
+        mensuales legales vigentes</b>, que pueden repetirse mientras siga el incumplimiento, además
+        de suspender o cerrar las actividades de tratamiento. Entre las faltas sancionadas está
+        tratar datos sin autorización.</p>
+      <p>Las multas se gradúan según la gravedad, el beneficio obtenido y la colaboración con la
+        autoridad. Cumplir lo descrito en este documento reduce mucho ese riesgo.</p>
+    </section>
+
+    <!-- 11 -->
+    <section class="modulo" id="terminos">
+      <h2>11. Términos de Uso</h2>
+      <p>No los exige una ley concreta, pero son un contrato entre la plataforma y el usuario. Los
+        de English Assistant (<code>/terminos</code>) cubren:</p>
+      <ul>
+        <li>Qué ofrece la plataforma: autoaprendizaje gratuito por niveles A1–C2, sin certificados
+          oficiales y sin garantizar resultados.</li>
+        <li>Reglas de la cuenta, uso permitido y prohibido.</li>
+        <li>Propiedad intelectual del contenido.</li>
+        <li>Limitación de responsabilidad e interrupciones del servicio.</li>
+        <li>Suspensión y eliminación de la cuenta.</li>
+        <li>Ley aplicable: Colombia.</li>
+      </ul>
+      <div class="banner azul">Si la plataforma empieza a cobrar, aplica además el
+        <b>Estatuto del Consumidor (Ley 1480 de 2011)</b>, que incluye, entre otros, el derecho de
+        retracto en ventas a distancia. Habría que actualizar los Términos.</div>
+    </section>
+
+    <!-- 12 -->
+    <section class="modulo" id="cookies">
+      <h2>12. Cookies y almacenamiento en el navegador</h2>
+      <p>La plataforma <b>no usa cookies</b> de publicidad ni de análisis. Para mantener la sesión
+        guarda un código de acceso en el almacenamiento del navegador (<code>localStorage</code> si
+        se marca «Recordarme», <code>sessionStorage</code> si no). Por eso no hay una «Política de
+        Cookies» aparte: el tema se explica en el apartado 5 de la Política de Privacidad.</p>
+      <div class="banner amarillo">Si algún día se añade Google Analytics, Meta Pixel, publicidad o
+        cookies propias, habrá que crear una política de cookies y, normalmente, un aviso para
+        aceptarlas.</div>
+    </section>
+
+    <!-- 13 -->
+    <section class="modulo" id="donde">
+      <h2>13. Dónde está cada cosa en el proyecto</h2>
+      <table>
+        <tr><th>Qué</th><th>Archivo</th></tr>
+        <tr><td>Política de Privacidad (página <code>/privacidad</code>)</td><td><code>frontend/src/app/privacidad/page.tsx</code></td></tr>
+        <tr><td>Términos de Uso (página <code>/terminos</code>)</td><td><code>frontend/src/app/terminos/page.tsx</code></td></tr>
+        <tr><td>Plantilla de las páginas legales</td><td><code>frontend/src/components/LegalPage.tsx</code></td></tr>
+        <tr><td>Casilla de aceptación del registro</td><td><code>frontend/src/app/register/page.tsx</code></td></tr>
+        <tr><td>Enlaces legales del footer</td><td><code>frontend/src/components/Footer.tsx</code></td></tr>
+        <tr><td>Versión vigente de los documentos</td><td><code>backend/app/core/legal.py</code> (<code>LEGAL_TERMS_VERSION</code>)</td></tr>
+        <tr><td>Exigir la aceptación en el servidor</td><td><code>backend/app/schemas/user.py</code></td></tr>
+        <tr><td>Guardar fecha y versión aceptadas</td><td><code>backend/app/routers/auth.py</code> y <code>backend/app/models/user.py</code></td></tr>
+        <tr><td>Migración que añade esas columnas</td><td><code>backend/app/db/migrate_terms_acceptance.py</code></td></tr>
+        <tr><td>Recordatorio para el asistente</td><td><code>.kiro/steering/cumplimiento-legal.md</code></td></tr>
+      </table>
+    </section>
+
+    <!-- 14 -->
+    <section class="modulo" id="cambios">
+      <h2>14. Cuándo hay que actualizar los documentos legales</h2>
+      <p>Hay que revisar la Política y/o los Términos si la plataforma:</p>
+      <ul>
+        <li>Pide un dato personal nuevo (teléfono, foto, fecha de nacimiento, documento...).</li>
+        <li>Usa los datos para algo nuevo.</li>
+        <li>Comparte datos con un tercero: un proveedor real de correo, hosting, analítica, pagos o
+          IA externa. <b>Ojo:</b> hoy el correo de recuperación no sale a ningún proveedor; conectarlo
+          es un cambio que afecta la política.</li>
+        <li>Añade cookies, publicidad o estadísticas.</li>
+        <li>Empieza a cobrar o tiene planes de pago.</li>
+        <li>Cambia cómo o dónde se guardan los datos.</li>
+        <li>Cambia los datos de contacto del responsable.</li>
+        <li>Se dirige a menores de edad.</li>
+        <li>Cambia lo que ofrece (tutores, clases en vivo, certificados).</li>
+      </ul>
+      <h3>Pasos cuando ocurra</h3>
+      <ol>
+        <li>Actualizar el texto en <code>privacidad/page.tsx</code> y/o <code>terminos/page.tsx</code>.</li>
+        <li>Cambiar la fecha «Última actualización» de esas páginas.</li>
+        <li>Si el cambio es importante, subir <code>LEGAL_TERMS_VERSION</code> a la nueva fecha.</li>
+        <li>Anotar el cambio en el historial de este documento.</li>
+        <li>Si es importante, avisar a los usuarios en la plataforma.</li>
+      </ol>
+    </section>
+
+    <!-- 15 -->
+    <section class="modulo" id="pendientes">
+      <h2>15. Pendientes y recomendaciones</h2>
+      <table>
+        <tr><th>Tema</th><th>Estado</th><th>Recomendación</th></tr>
+        <tr><td>Revisión por abogado</td><td class="no">Pendiente</td><td>Antes de cualquier uso comercial.</td></tr>
+        <tr><td>Menores de edad</td><td class="no">Por decidir</td><td>Exigir mayoría de edad, o asesoría si va dirigida a menores.</td></tr>
+        <tr><td>Domicilio en la política</td><td class="no">Por decidir</td><td>Añadir ciudad si el abogado lo pide.</td></tr>
+        <tr><td>Borrar cuenta desde el panel</td><td class="no">No existe</td><td>Hoy se pide por correo; un botón en el panel facilitaría el derecho de supresión.</td></tr>
+        <tr><td>Correo propio de la plataforma</td><td>Opcional</td><td>Usar un correo dedicado en lugar del personal.</td></tr>
+        <tr><td>HTTPS y <code>SECRET_KEY</code></td><td class="no">Al publicar</td><td>Obligatorio en producción.</td></tr>
+        <tr><td>Política, Términos, aceptación y prueba</td><td class="si">Hecho</td><td>Mantener actualizados.</td></tr>
+      </table>
+    </section>
+
+    <!-- 16 -->
+    <section class="modulo" id="glosario">
+      <h2>16. Glosario</h2>
+      <dl class="glosario">
+        <dt>Dato personal</dt><dd>Cualquier información que identifica o puede identificar a una persona (nombre, correo...).</dd>
+        <dt>Titular</dt><dd>La persona a quien pertenecen los datos: el usuario.</dd>
+        <dt>Responsable del Tratamiento</dt><dd>Quien decide sobre la base de datos y su uso. Aquí, Orlando Parra Vargas.</dd>
+        <dt>Encargado del Tratamiento</dt><dd>Quien trata datos por cuenta del responsable (por ejemplo, un proveedor de hosting o de correo).</dd>
+        <dt>Tratamiento</dt><dd>Cualquier operación con los datos: recoger, guardar, usar, compartir o borrar.</dd>
+        <dt>Autorización</dt><dd>El consentimiento previo, expreso e informado del titular.</dd>
+        <dt>Dato sensible</dt><dd>Datos que afectan la intimidad o pueden causar discriminación (salud, origen étnico, orientación sexual, opiniones políticas...). La plataforma no los pide.</dd>
+        <dt>Hash</dt><dd>Transformación irreversible de un texto. Permite comprobar una contraseña sin guardarla.</dd>
+        <dt>SIC</dt><dd>Superintendencia de Industria y Comercio, autoridad de protección de datos en Colombia.</dd>
+        <dt>UVT</dt><dd>Unidad de Valor Tributario, cifra que fija la DIAN cada año y que usan algunas normas como tope.</dd>
+      </dl>
+    </section>
+
+    <!-- 17 -->
+    <section class="modulo" id="historial">
+      <h2>17. Historial de cambios</h2>
+      <table>
+        <tr><th>Fecha</th><th>Versión</th><th>Cambio</th></tr>
+        <tr><td>2 dic 2026</td><td><code>2026-12-02</code></td><td>Primera versión: Política de Tratamiento de Datos, Términos de Uso, casilla de aceptación obligatoria en el registro y registro de fecha y versión aceptadas en el servidor.</td></tr>
+      </table>
+    </section>
+
+    <!-- 18 -->
+    <section class="modulo" id="fuentes">
+      <h2>18. Fuentes oficiales</h2>
+      <ul>
+        <li><a href="https://normograma.mintic.gov.co/mintic/compilacion/docs/ley_1581_2012.htm" target="_blank" rel="noopener">Ley 1581 de 2012 (Normograma MinTIC)</a></li>
+        <li><a href="https://normograma.mintic.gov.co/mintic/compilacion/docs/decreto_1377_2013.htm" target="_blank" rel="noopener">Decreto 1377 de 2013 (Normograma MinTIC)</a></li>
+        <li><a href="https://www.sic.gov.co/gobierno-nacional-reduce-universo-de-obligados-a-cumplir-el-registro-de-bases-de-datos-ante-superintendencia-de-industria-y-comercio" target="_blank" rel="noopener">SIC: Decreto 090 de 2018 y el Registro Nacional de Bases de Datos</a></li>
+        <li><a href="https://sedeelectronica.sic.gov.co/publicaciones/boletin-juridico/concepto/politicas-de-tratamiento-de-datos-personales" target="_blank" rel="noopener">SIC: concepto sobre políticas de tratamiento</a></li>
+        <li><a href="https://www.sic.gov.co/tema/proteccion-de-datos-personales/preguntas-frecuentes" target="_blank" rel="noopener">SIC: preguntas frecuentes sobre protección de datos</a></li>
+        <li><a href="https://sedeelectronica.sic.gov.co/publicaciones/boletin-juridico/concepto/tratamiento-excepcional-y-autorizacion-del-representante-legal-con-interes-superior" target="_blank" rel="noopener">SIC: tratamiento de datos de menores de edad</a></li>
+      </ul>
+      <p style="font-size:0.85rem;color:var(--gris)">El contenido de las normas se resumió con
+        palabras propias para hacerlo más fácil de leer. Ante cualquier duda, prevalece el texto
+        oficial.</p>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="wrap">English Assistant · Documento de soporte legal · Orlando Parra Vargas · Colombia</div>
+  </footer>
+</body>
+</html>

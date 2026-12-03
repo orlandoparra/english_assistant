@@ -17,6 +17,8 @@ export interface RegisterInput {
   email: string;
   password: string;
   english_level: EnglishLevel;
+  /** Aceptación de los Términos y la Política de Privacidad (obligatoria). */
+  accept_terms: boolean;
 }
 
 export interface LoginInput {

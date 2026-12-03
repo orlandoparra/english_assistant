@@ -61,6 +61,10 @@ const DUPLICATE_EMAIL_MESSAGE = "Ya existe una cuenta con ese correo";
 const CONNECTION_ERROR_MESSAGE =
   "No se pudo conectar con el servidor. Inténtalo de nuevo.";
 
+/** Mensaje si se intenta crear la cuenta sin aceptar los términos. */
+const TERMS_REQUIRED_MESSAGE =
+  "Debes aceptar los Términos de Uso y la Política de Privacidad para crear tu cuenta.";
+
 /** Valores iniciales del formulario de registro. */
 const INITIAL_VALUES: RegisterFormValues = {
   first_name: "",
@@ -85,6 +89,9 @@ export default function RegisterPage() {
   const [submitting, setSubmitting] = useState(false);
   // Correo corregido que se ofrece al usuario cuando el dominio parece mal escrito.
   const [emailSuggestion, setEmailSuggestion] = useState<string | null>(null);
+  // Autorización de Términos y Política de Privacidad (obligatoria).
+  const [acceptedTerms, setAcceptedTerms] = useState(false);
+  const [termsError, setTermsError] = useState(false);
 
   /**
    * Actualiza el valor de un campo y quita su mensaje de error mientras el
@@ -146,6 +153,12 @@ export default function RegisterPage() {
       return;
     }
 
+    // Sin la autorización de tratamiento de datos no se puede crear la cuenta.
+    if (!acceptedTerms) {
+      setTermsError(true);
+      return;
+    }
+
     setSubmitting(true);
     try {
       await register(
@@ -156,6 +169,8 @@ export default function RegisterPage() {
           password: values.password,
           // Tras pasar la validación, el nivel es uno de los valores del enum.
           english_level: values.english_level as EnglishLevel,
+          // Aquí siempre es true: sin aceptar no se llega al envío.
+          accept_terms: acceptedTerms,
         },
         // El registro usa almacenamiento de sesión por defecto (no hay checkbox
         // "Recordarme" en el registro; esa preferencia vive en la página de login).
@@ -268,6 +283,51 @@ export default function RegisterPage() {
           />
 
           <CompletionMeter values={values} />
+
+          {/* Autorización de tratamiento de datos (Ley 1581 de 2012):
+              obligatoria y sin marcar por defecto. Los enlaces abren en otra
+              pestaña para no perder lo escrito en el formulario. */}
+          <div>
+            <label className="flex items-start gap-3 text-sm leading-6 text-slate-600">
+              <input
+                type="checkbox"
+                checked={acceptedTerms}
+                onChange={(event) => {
+                  setAcceptedTerms(event.target.checked);
+                  if (event.target.checked) setTermsError(false);
+                }}
+                aria-invalid={termsError}
+                aria-describedby={termsError ? "terms-error" : undefined}
+                className="mt-1 h-4 w-4 shrink-0 rounded border-slate-300 accent-[#1d6fd6]"
+              />
+              <span>
+                Acepto los{" "}
+                <a
+                  href="/terminos"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-semibold text-brand-700 underline underline-offset-2 hover:text-brand-900"
+                >
+                  Términos de Uso
+                </a>{" "}
+                y autorizo el tratamiento de mis datos según la{" "}
+                <a
+                  href="/privacidad"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-semibold text-brand-700 underline underline-offset-2 hover:text-brand-900"
+                >
+                  Política de Privacidad
+                </a>
+                .
+              </span>
+            </label>
+            {termsError && (
+              <p id="terms-error" role="alert" className="mt-1 pl-7 text-xs font-medium text-red-600">
+                {TERMS_REQUIRED_MESSAGE}
+              </p>
+            )}
+          </div>
 
           <button
             type="submit"

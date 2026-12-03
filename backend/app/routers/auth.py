@@ -8,6 +8,7 @@ from sqlalchemy.orm import Session
 
 from app.core.config import settings
 from app.core.email import EmailService, get_email_service
+from app.core.legal import LEGAL_TERMS_VERSION
 from app.core.rate_limit import SlidingWindowRateLimiter, get_rate_limiter
 from app.core.security import (
     create_access_token,
@@ -59,6 +60,10 @@ def register(data: UserCreate, db: Session = Depends(get_db)):
         email=data.email,
         english_level=data.english_level,
         hashed_password=hash_password(data.password),
+        # Prueba de la autorización (Decreto 1377 de 2013). La fecha la pone el
+        # servidor, no el navegador, para que no se pueda falsear.
+        terms_accepted_at=datetime.utcnow(),
+        terms_version=LEGAL_TERMS_VERSION,
     )
     db.add(user)
     db.commit()

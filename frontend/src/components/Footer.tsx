@@ -1,24 +1,58 @@
 "use client";
 
+import Link from "next/link";
 import { useState, useSyncExternalStore } from "react";
-import { ChevronDown, Mail, MapPin, Phone } from "lucide-react";
+import { ChevronDown, Mail, Phone } from "lucide-react";
 import Logo from "@/components/Logo";
 
+/** Un elemento de lista del footer: texto y, si lo tiene, su enlace. */
+type FooterItem = { text: string; href?: string };
+
+// Contacto real. El teléfono es un celular de Colombia (+57). Se enlazan con
+// tel: y mailto: para que en el celular abran la llamada o el correo.
 const contactItems = [
-  { icon: Phone, text: "+34 912 345 678" },
-  { icon: Mail, text: "info@englishassistant.com" },
-  { icon: MapPin, text: "Calle Educación 123, Madrid, España" },
+  { icon: Phone, text: "+57 322 304 5395", href: "tel:+573223045395" },
+  { icon: Mail, text: "orlandov74@gmail.com", href: "mailto:orlandov74@gmail.com" },
 ];
 
-const usefulLinks = ["Inicio", "Sobre Nosotros", "Cursos", "Niveles", "Preguntas Frecuentes"];
-const legalLinks = ["Términos de Uso", "Política de Privacidad", "Política de Cookies"];
+// Enlaces a secciones de la home (`/#ancla` funciona desde cualquier página).
+const usefulLinks: FooterItem[] = [
+  { text: "Inicio", href: "/" },
+  { text: "Sobre Nosotros", href: "/#mision" },
+  { text: "Niveles", href: "/#niveles" },
+  { text: "Preguntas Frecuentes", href: "/#preguntas" },
+];
+
+// Páginas legales. La plataforma no usa cookies de publicidad ni análisis, así
+// que el uso del almacenamiento del navegador se explica dentro de la Política
+// de Privacidad en lugar de tener una página de cookies aparte.
+const legalLinks: FooterItem[] = [
+  { text: "Términos de Uso", href: "/terminos" },
+  { text: "Política de Privacidad", href: "/privacidad" },
+];
 
 // Secciones que se vuelven acordeones en móvil
-const mobileSections = [
-  { id: "contacto", title: "Contacto", items: contactItems.map((c) => c.text) },
+const mobileSections: { id: string; title: string; items: FooterItem[] }[] = [
+  { id: "contacto", title: "Contacto", items: contactItems },
   { id: "enlaces", title: "Enlaces Útiles", items: usefulLinks },
   { id: "legal", title: "Legal", items: legalLinks },
 ];
+
+/** Muestra un elemento como enlace si tiene `href`, o como texto si no. */
+function FooterLink({ text, href }: FooterItem) {
+  if (!href) return <span>{text}</span>;
+  // Las anclas y rutas internas usan Link; tel: y mailto: usan <a> normal.
+  const isInternal = href.startsWith("/");
+  return isInternal ? (
+    <Link href={href} className="transition-colors hover:text-white">
+      {text}
+    </Link>
+  ) : (
+    <a href={href} className="transition-colors hover:text-white">
+      {text}
+    </a>
+  );
+}
 
 export default function Footer() {
   // Controla qué acordeón está abierto en móvil (null = todos cerrados)
@@ -55,10 +89,10 @@ export default function Footer() {
             Contacto
           </h4>
           <ul className="flex flex-col gap-3.5 text-sm">
-            {contactItems.map(({ icon: Icon, text }) => (
+            {contactItems.map(({ icon: Icon, text, href }) => (
               <li key={text} className="flex items-start gap-2.5">
                 <Icon className="mt-0.5 h-4 w-4 flex-shrink-0 text-brand-500" aria-hidden="true" />
-                {text}
+                <FooterLink text={text} href={href} />
               </li>
             ))}
           </ul>
@@ -70,11 +104,9 @@ export default function Footer() {
             Enlaces Útiles
           </h4>
           <ul className="flex flex-col gap-2.5 text-sm">
-            {usefulLinks.map((text) => (
-              <li key={text}>
-                <a href="#" className="transition-colors hover:text-white">
-                  {text}
-                </a>
+            {usefulLinks.map((item) => (
+              <li key={item.text}>
+                <FooterLink {...item} />
               </li>
             ))}
           </ul>
@@ -84,11 +116,9 @@ export default function Footer() {
         <div>
           <h4 className="mb-4 text-xs font-bold uppercase tracking-wide text-white">Legal</h4>
           <ul className="flex flex-col gap-2.5 text-sm">
-            {legalLinks.map((text) => (
-              <li key={text}>
-                <a href="#" className="transition-colors hover:text-white">
-                  {text}
-                </a>
+            {legalLinks.map((item) => (
+              <li key={item.text}>
+                <FooterLink {...item} />
               </li>
             ))}
           </ul>
@@ -115,8 +145,10 @@ export default function Footer() {
             </button>
             {openId === section.id && (
               <ul className="flex flex-col gap-2 pb-4 text-sm">
-                {section.items.map((text) => (
-                  <li key={text}>{text}</li>
+                {section.items.map((item) => (
+                  <li key={item.text}>
+                    <FooterLink text={item.text} href={item.href} />
+                  </li>
                 ))}
               </ul>
             )}

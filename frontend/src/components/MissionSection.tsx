@@ -78,10 +78,10 @@ export default function MissionSection() {
           </div>
 
           <Link
-            href="#cursos"
+            href="#niveles"
             className="mt-8 inline-flex w-[94%] items-center justify-center gap-3 rounded-xl bg-[linear-gradient(180deg,#1d6fd6_0%,#154fb0_55%,#0b3aa0_100%)] px-7 py-3.5 text-base font-semibold text-white shadow-lg shadow-brand-700/30 ring-1 ring-inset ring-white/20 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-xl sm:w-auto sm:justify-start"
           >
-            Conoce nuestros cursos
+            Conoce los niveles
             <ArrowRight
               className="h-[18px] w-[18px] text-white"
               strokeWidth={2.4}

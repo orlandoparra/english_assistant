@@ -38,3 +38,13 @@ class User(Base):
     tokens_valid_after: Mapped[datetime | None] = mapped_column(
         DateTime, nullable=True, default=None
     )
+    # Prueba de la autorización de tratamiento de datos (Decreto 1377 de 2013):
+    # fecha y hora (UTC) en que aceptó los Términos y la Política de Privacidad,
+    # y la versión aceptada (ver app/core/legal.py). NULL en cuentas creadas
+    # antes de que existiera la casilla de aceptación.
+    terms_accepted_at: Mapped[datetime | None] = mapped_column(
+        DateTime, nullable=True, default=None
+    )
+    terms_version: Mapped[str | None] = mapped_column(
+        String(20), nullable=True, default=None
+    )

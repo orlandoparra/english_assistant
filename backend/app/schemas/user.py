@@ -38,12 +38,25 @@ class UserCreate(BaseModel):
     email: EmailStr
     password: str = Field(min_length=8, max_length=128)
     english_level: EnglishLevel
+    # Autorización de tratamiento de datos (Ley 1581 de 2012). Debe ser True:
+    # el backend lo exige aunque la casilla ya se valide en el navegador.
+    accept_terms: bool
 
     @field_validator("email")
     @classmethod
     def normalize_email(cls, value: str) -> str:
         """Guarda el correo siempre en minúsculas (así no hay duplicados por mayúsculas)."""
         return value.lower()
+
+    @field_validator("accept_terms")
+    @classmethod
+    def terms_must_be_accepted(cls, value: bool) -> bool:
+        """Rechaza el registro si no se aceptaron los Términos y la Política."""
+        if not value:
+            raise ValueError(
+                "Debes aceptar los Términos de Uso y la Política de Privacidad."
+            )
+        return value
 
 
 class UserLogin(BaseModel):
