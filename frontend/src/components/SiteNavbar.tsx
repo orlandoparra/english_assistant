@@ -14,6 +14,7 @@ import {
   User,
   X,
 } from "lucide-react";
+import { primaryButton3D } from "@/lib/buttonStyles";
 
 /**
  * SiteNavbar: barra de navegación del sitio público.
@@ -78,7 +79,11 @@ export default function SiteNavbar({
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
+    // Histéresis: se activa pasando 16 px y se desactiva bajo 4 px. Con un
+    // único umbral, un scroll que oscila en el límite (rebotes del zoom o del
+    // modo móvil) cambiaba la sombra una y otra vez y la barra parpadeaba.
+    const onScroll = () =>
+      setScrolled((prev) => (prev ? window.scrollY > 4 : window.scrollY > 16));
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -99,16 +104,16 @@ export default function SiteNavbar({
 
   return (
     <>
-      {/* ===== 1. Franja superior de contacto (desde tablet, no fija) ===== */}
-      <div className="hidden w-full md:block" style={{ backgroundColor: NAVY, ...zoomStyle }}>
-        <p className="mx-auto flex max-w-[1600px] items-center justify-center gap-2 px-8 py-2.5 text-[13px] font-medium text-white/90"><Globe className="h-4 w-4 shrink-0" style={{ color: AMBER }} strokeWidth={2.2} aria-hidden="true" />{TOP_BAR_TEXT}</p>
+      {/* ===== 1. Franja superior de contacto (todos los tamaños, no fija) ===== */}
+      <div className="w-full" style={{ backgroundColor: NAVY, ...zoomStyle }}>
+        <p className="mx-auto flex max-w-[1600px] items-center justify-center gap-2 px-3 py-2 text-[11px] font-medium text-white/90 sm:px-8 sm:py-2.5 sm:text-[13px]"><Globe className="h-4 w-4 shrink-0" style={{ color: AMBER }} strokeWidth={2.2} aria-hidden="true" />{TOP_BAR_TEXT}</p>
       </div>
 
       {/* ===== 2. Barra principal blanca, fija arriba al hacer scroll =====
           z-50 la deja por encima de las secciones; la ventana de bienvenida
           usa z-[100] y queda por encima. */}
       <div
-        className={`sticky top-0 z-50 w-full border-b border-slate-200/80 bg-white transition-shadow duration-300 ${
+        className={`sticky top-0 z-50 w-full transform-gpu border-b border-slate-200/80 bg-white transition-shadow duration-300 ${
           scrolled ? "shadow-[0_6px_20px_rgba(14,28,78,0.12)]" : ""
         }`}
         style={zoomStyle}
@@ -179,12 +184,12 @@ export default function SiteNavbar({
             })}
           </ul>
 
-          {/* Botón "Login" (solo escritorio): amarillo con texto azul marino,
-              como el botón de la referencia; se oscurece al pasar el mouse. */}
+          {/* Botón "Login" (solo escritorio): mismo azul y diseño 3D que
+              "Comenzar Ahora" (primaryButton3D). `max-lg:hidden` lo oculta en
+              móvil y tablet sin chocar con el `inline-flex` del estilo. */}
           <Link
             href="/login"
-            className="hidden flex-shrink-0 items-center gap-2 rounded-md bg-[#f4b528] px-6 py-3 text-[13px] font-bold uppercase tracking-[0.08em] shadow-sm transition-colors hover:bg-[#e0a21c] lg:inline-flex"
-            style={{ color: NAVY }}
+            className={`${primaryButton3D} flex-shrink-0 gap-2 px-6 py-3 text-[13px] uppercase tracking-[0.08em] max-lg:hidden`}
           >
             <User className="h-4 w-4" strokeWidth={2.6} aria-hidden="true" />
             Login
@@ -198,8 +203,7 @@ export default function SiteNavbar({
             onClick={closeMenu}
             aria-label="Iniciar sesión"
             title="Iniciar sesión"
-            className="ml-auto flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-[#f4b528] shadow-[0_3px_8px_rgba(14,28,78,0.25)] transition-colors hover:bg-[#e0a21c] lg:hidden"
-            style={{ color: NAVY }}
+            className="ml-auto flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-[linear-gradient(145deg,#38bdf8_0%,#1d6fd6_55%,#154fb0_100%)] text-white shadow-[0_5px_12px_rgba(15,23,42,0.35),inset_0_1px_0_rgba(255,255,255,0.4)] ring-2 ring-white transition-transform duration-200 [&:hover]:scale-105 active:scale-95 lg:hidden"
           >
             <User className="h-5 w-5" strokeWidth={2.4} aria-hidden="true" />
           </Link>
@@ -211,8 +215,7 @@ export default function SiteNavbar({
             aria-expanded={menuOpen}
             aria-controls="menu-movil"
             aria-label={menuOpen ? "Cerrar menú" : "Abrir menú"}
-            className="mr-2 flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-xl ring-1 ring-inset ring-slate-200 transition-colors hover:bg-slate-50 sm:mr-3 lg:hidden"
-            style={{ color: NAVY }}
+            className="mr-2 flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-xl text-[#0e1c4e] ring-1 ring-inset ring-[#0e1c4e]/30 transition-colors [&:hover]:bg-[#0e1c4e]/5 active:bg-[#0e1c4e]/10 sm:mr-3 lg:hidden"
           >
             {menuOpen ? (
               <X className="h-6 w-6" strokeWidth={2.4} aria-hidden="true" />
@@ -226,7 +229,7 @@ export default function SiteNavbar({
         <div
           id="menu-movil"
           hidden={!menuOpen}
-          className="border-t border-slate-200 px-5 pb-6 pt-2 sm:px-8 lg:hidden"
+          className="border-t border-white/10 bg-[#0e1c4e] px-5 pb-6 pt-3 sm:px-8 lg:hidden"
         >
           <ul className="flex flex-col gap-1">
             {navItems.map(({ key, icon: Icon, label, href }) => {
@@ -238,11 +241,12 @@ export default function SiteNavbar({
                     onClick={closeMenu}
                     aria-current={isActive ? "page" : undefined}
                     className={`flex items-center gap-3 rounded-xl px-4 py-3 text-base font-semibold transition-colors ${
-                      isActive ? "bg-[#f4b528]/15 ring-1 ring-inset ring-[#f4b528]/60" : "hover:bg-slate-50"
+                      isActive
+                        ? "bg-white/10 text-white ring-1 ring-inset ring-[#facc15]/60"
+                        : "text-white/85 [&:hover]:bg-white/5 [&:hover]:text-[#facc15] active:bg-white/10"
                     }`}
-                    style={{ color: NAVY }}
                   >
-                    <Icon className="h-5 w-5" style={{ color: "#c8901a" }} strokeWidth={2.2} aria-hidden="true" />
+                    <Icon className="h-5 w-5 text-[#38bdf8]" strokeWidth={2.2} aria-hidden="true" />
                     {label}
                   </Link>
                 </li>
@@ -254,4 +258,10 @@ export default function SiteNavbar({
     </>
   );
 }
+
+
+
+
+
+
 

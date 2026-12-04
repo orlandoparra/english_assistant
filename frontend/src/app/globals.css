@@ -1,4 +1,4 @@
-@import "tailwindcss";
+﻿@import "tailwindcss";
 
 /* Paleta personalizada: azul profundo -> aguamarina -> naranja.
    Se usan como clases de Tailwind: bg-brand-900, text-brand-500, bg-sky-soft, etc. */
@@ -25,9 +25,9 @@ body {
   color: #0f172a;
   font-family: var(--font-montserrat), system-ui, sans-serif;
   /* Encoge visualmente todo el contenido al 95%: cuando el navegador está al
-     100%, la página se ve como si estuviera al 95% (un "alejar" permanente).
+     100%, la página se ve como si estuviera al 85% (un "alejar" permanente).
      Soportado en Chrome/Edge. */
-  zoom: 0.95;
+  zoom: 0.85;
 }
 
 /* Campos autocompletados por el navegador (autofill):
@@ -139,3 +139,5 @@ input::-ms-clear {
     animation: none;
   }
 }
+
+

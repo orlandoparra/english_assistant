@@ -46,6 +46,8 @@ const stripItems = [
   { icon: Globe, label: "Vocabulary", sub: "Exprésate mejor" },
 ];
 
+
+
 export default function HeroV2() {
   return (
     <section className="relative w-full" style={{ zoom: 0.88 }} aria-label="English Assistant - propuesta B">
@@ -80,7 +82,7 @@ export default function HeroV2() {
             Cuanto más ancha la pantalla, más escena se ve: en 1920 px se ven
             las dos plantas; en 1440 px el recorte empieza cerca de la maceta
             pequeña. */}
-        <div className="pointer-events-none relative order-2 w-full md:absolute md:inset-y-0 md:right-0 md:w-[64%] md:overflow-hidden md:order-1">
+        <div className="pointer-events-none relative order-2 h-80 w-full sm:h-[26rem] md:h-auto md:absolute md:inset-y-0 md:right-0 md:w-[60%] md:overflow-hidden md:order-1">
           <Image
             src="/images/hero-student-2.png"
             alt="Estudiante sonriendo con audífonos y una tablet"
@@ -89,7 +91,7 @@ export default function HeroV2() {
             priority
             quality={90}
             sizes="(min-width: 768px) 65vw, 100vw"
-            className="h-auto w-full max-w-none [mask-image:linear-gradient(to_right,transparent_0%,rgba(0,0,0,0.6)_6%,#000_16%)] [-webkit-mask-image:linear-gradient(to_right,transparent_0%,rgba(0,0,0,0.6)_6%,#000_16%)] md:h-full md:w-full md:max-w-none md:object-cover md:object-[100%_top] md:[mask-image:linear-gradient(to_right,transparent_0%,rgba(0,0,0,0.5)_5%,rgba(0,0,0,0.85)_9%,#000_12%)] md:[-webkit-mask-image:linear-gradient(to_right,transparent_0%,rgba(0,0,0,0.5)_5%,rgba(0,0,0,0.85)_9%,#000_12%)]"
+            className="h-full w-full max-w-none object-cover object-[78%_top] [mask-image:linear-gradient(to_right,transparent_0%,rgba(0,0,0,0.6)_6%,#000_16%)] [-webkit-mask-image:linear-gradient(to_right,transparent_0%,rgba(0,0,0,0.6)_6%,#000_16%)] md:h-full md:w-full md:max-w-none md:object-cover md:object-[100%_top] md:[mask-image:linear-gradient(to_right,transparent_0%,rgba(0,0,0,0.5)_5%,rgba(0,0,0,0.85)_9%,#000_12%)] md:[-webkit-mask-image:linear-gradient(to_right,transparent_0%,rgba(0,0,0,0.5)_5%,rgba(0,0,0,0.85)_9%,#000_12%)]"
           />
           {/* Velo blanco solo en escritorio: aclara los objetos de la foto que
               quedan detrás del texto (izquierda) y se disuelve antes de la
@@ -112,8 +114,8 @@ export default function HeroV2() {
             encoja a su contenido y quede centrado; así el texto queda pegado
             a la izquierda con su padding lg:pl-20 (antes pl-32, se acercó al
             borde para dejar más espacio a la foto). */}
-        <div className="relative order-1 w-full px-5 pt-8 pb-8 sm:px-8 sm:pb-12 md:order-2 md:pt-10 md:pb-28 lg:pl-20 lg:pr-12 lg:pt-12 lg:pb-36">
-          <div className="max-w-2xl lg:max-w-3xl">
+        <div className="relative order-1 w-full px-5 pt-8 pb-8 sm:px-8 sm:pb-12 md:order-2 md:pt-10 md:pb-28 lg:pl-10 lg:pr-12 lg:pt-12 lg:pb-36">
+          <div className="max-w-2xl lg:max-w-4xl">
             {/* Badge: guion amarillo + texto en mayúsculas */}
             {/* Badge estilo pastilla: fondo celeste suave, texto azul y
                 destello dorado (como la referencia) */}
@@ -130,9 +132,9 @@ export default function HeroV2() {
             </p>
 
             {/* Titular */}
-            {/* Titular: más grande en escritorio (80 px) y con un poco más de
+            {/* Titular: más grande en escritorio (88 px) y con un poco más de
                 espacio entre letras, para que se acerque a la foto. */}
-            <h1 className="mt-6 font-[family-name:var(--font-jakarta)] text-5xl font-extrabold leading-[1.05] tracking-tight sm:text-6xl lg:text-[80px] lg:tracking-normal">
+            <h1 className="mt-6 font-[family-name:var(--font-jakarta)] text-5xl font-extrabold leading-[1.05] tracking-tight sm:text-6xl lg:text-[88px] lg:tracking-normal">
               <span className="whitespace-nowrap" style={{ color: "#0f1f3d" }}>
                 Aprende inglés.
               </span>
@@ -176,15 +178,17 @@ export default function HeroV2() {
                 Discover More
               </a>
             </div>
+
+
           </div>
         </div>
 
         </div>
         </div>
 
+
         {/* Tarjeta flotante "De A1 a C2" (glassmorphism): sobre la zona
-            desvanecida de la foto. En móvil queda absoluta SOBRE la foto para
-            que el vidrio tenga contenido real detrás (recupera el efecto); en
+            desvanecida de la foto. En móvil queda absoluta SOBRE la foto; en
             escritorio flota arriba de la franja. */}
         <div className="absolute inset-x-5 bottom-3 z-10 flex justify-center md:inset-auto md:bottom-8 md:left-[46%] md:z-10 md:block md:w-auto">
           <div className="flex items-center gap-3 rounded-2xl border border-white/60 bg-white/45 px-4 py-3 shadow-[0_8px_30px_rgba(14,28,78,0.18)] backdrop-blur-xl">
@@ -200,7 +204,6 @@ export default function HeroV2() {
           </div>
         </div>
       </div>
-
       {/* ============ 3. FRANJA DE HABILIDADES (azul marino) ============ */}
       {/* Diseño de la referencia: fondo azul marino, iconos de línea grandes
           en amarillo, nombre en blanco y negrita, texto corto en gris claro y
@@ -257,4 +260,19 @@ export default function HeroV2() {
     </section>
   );
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 

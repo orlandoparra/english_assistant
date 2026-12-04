@@ -24,7 +24,6 @@
 import { useCallback, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ArrowRight } from "lucide-react";
 import AuthShell from "@/components/auth/AuthShell";
 import { primaryButton3D } from "@/lib/buttonStyles";
 import FloatingField from "@/components/auth/FloatingField";
@@ -355,13 +354,6 @@ export default function RegisterPage() {
             className={`mt-2 w-full ${primaryButton3D} px-4 py-2.5 text-sm disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:bg-[#0d3e92]`}
           >
             {submitting ? "Creando Cuenta…" : "Crear Cuenta"}
-            {!submitting && (
-              <ArrowRight
-                className="h-[18px] w-[18px] text-white"
-                strokeWidth={2.4}
-                aria-hidden="true"
-              />
-            )}
           </button>
         </form>
 
