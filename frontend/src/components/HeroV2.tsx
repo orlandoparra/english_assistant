@@ -1,4 +1,4 @@
-import Image from "next/image";
+﻿import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -65,25 +65,38 @@ export default function HeroV2() {
           className="pointer-events-none absolute inset-0 bg-[linear-gradient(100deg,#ffffff_0%,#f3f5f9_45%,#e8ecf3_100%)]"
         />
 
-        {/* Foto de la estudiante: anclada al borde derecho de la VENTANA
-            (hija directa del contenedor full-width, no del max-w centrado),
-            así nunca deja hueco a la derecha en pantallas anchas ni con zoom.
-            En móvil pasa a flujo normal y se muestra arriba del texto a ancho
-            completo. El desvanecido izquierdo funde la foto con el fondo: en
-            escritorio es amplio y gradual (de 0 a 38 % del ancho de la foto),
-            así la habitación clara se mezcla con el fondo del texto sin un
-            borde visible. La persona empieza hacia el 40 %, fuera del
-            desvanecido, y queda nítida. */}
-        <div className="pointer-events-none relative order-2 w-full md:absolute md:inset-y-0 md:right-0 md:w-[55%] md:overflow-hidden md:order-1">
+        {/* Foto de la estudiante (hero-student-2.png, 1926×816): anclada al
+            borde derecho de la VENTANA (hija directa del contenedor
+            full-width, no del max-w centrado), así nunca deja hueco a la
+            derecha en pantallas anchas ni con zoom. En móvil pasa a flujo
+            normal y se muestra arriba del texto a ancho completo.
+            Esta foto tiene más escena en el lado izquierdo (plantas, lápices,
+            taza y libros); la persona va del 48 % al 89 % del ancho.
+            - Ocupa el 60 % del hero (antes 55 %) para que entre más escena.
+            - Encuadre `65% top`: el recorte (object-cover) quita más de la
+              derecha que de la izquierda, pero nunca llega a la persona.
+            - Desvanecido izquierdo muy corto (0–12 % del ancho de la foto) para
+              no tapar los elementos del lado izquierdo.
+            Cuanto más ancha la pantalla, más escena se ve: en 1920 px se ven
+            las dos plantas; en 1440 px el recorte empieza cerca de la maceta
+            pequeña. */}
+        <div className="pointer-events-none relative order-2 w-full md:absolute md:inset-y-0 md:right-0 md:w-[64%] md:overflow-hidden md:order-1">
           <Image
-            src="/images/hero_student.png"
+            src="/images/hero-student-2.png"
             alt="Estudiante sonriendo con audífonos y una tablet"
-            width={1672}
-            height={941}
+            width={1926}
+            height={816}
             priority
             quality={90}
             sizes="(min-width: 768px) 65vw, 100vw"
-            className="h-auto w-full max-w-none [mask-image:linear-gradient(to_right,transparent_0%,rgba(0,0,0,0.6)_6%,#000_16%)] [-webkit-mask-image:linear-gradient(to_right,transparent_0%,rgba(0,0,0,0.6)_6%,#000_16%)] md:h-full md:w-full md:max-w-none md:object-cover md:object-[right_top] md:[mask-image:linear-gradient(to_right,transparent_0%,rgba(0,0,0,0.25)_10%,rgba(0,0,0,0.6)_20%,rgba(0,0,0,0.88)_30%,#000_38%)] md:[-webkit-mask-image:linear-gradient(to_right,transparent_0%,rgba(0,0,0,0.25)_10%,rgba(0,0,0,0.6)_20%,rgba(0,0,0,0.88)_30%,#000_38%)]"
+            className="h-auto w-full max-w-none [mask-image:linear-gradient(to_right,transparent_0%,rgba(0,0,0,0.6)_6%,#000_16%)] [-webkit-mask-image:linear-gradient(to_right,transparent_0%,rgba(0,0,0,0.6)_6%,#000_16%)] md:h-full md:w-full md:max-w-none md:object-cover md:object-[100%_top] md:[mask-image:linear-gradient(to_right,transparent_0%,rgba(0,0,0,0.5)_5%,rgba(0,0,0,0.85)_9%,#000_12%)] md:[-webkit-mask-image:linear-gradient(to_right,transparent_0%,rgba(0,0,0,0.5)_5%,rgba(0,0,0,0.85)_9%,#000_12%)]"
+          />
+          {/* Velo blanco solo en escritorio: aclara los objetos de la foto que
+              quedan detrás del texto (izquierda) y se disuelve antes de la
+              persona, para que las letras se lean mejor. */}
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 hidden md:block bg-[linear-gradient(to_right,rgba(255,255,255,0.6)_0%,rgba(255,255,255,0.42)_30%,rgba(255,255,255,0.15)_48%,transparent_60%)]"
           />
         </div>
 
@@ -97,9 +110,10 @@ export default function HeroV2() {
             del hero, así la foto conserva su tamaño y no se mueve. */}
         {/* `w-full` es clave: dentro del flex-col evita que el bloque se
             encoja a su contenido y quede centrado; así el texto queda pegado
-            a la izquierda con su padding lg:px-32. */}
-        <div className="relative order-1 w-full px-5 pt-8 pb-8 sm:px-8 sm:pb-12 md:order-2 md:pt-10 md:pb-28 lg:pl-32 lg:pr-12 lg:pt-12 lg:pb-36">
-          <div className="max-w-2xl lg:max-w-2xl">
+            a la izquierda con su padding lg:pl-20 (antes pl-32, se acercó al
+            borde para dejar más espacio a la foto). */}
+        <div className="relative order-1 w-full px-5 pt-8 pb-8 sm:px-8 sm:pb-12 md:order-2 md:pt-10 md:pb-28 lg:pl-20 lg:pr-12 lg:pt-12 lg:pb-36">
+          <div className="max-w-2xl lg:max-w-3xl">
             {/* Badge: guion amarillo + texto en mayúsculas */}
             {/* Badge estilo pastilla: fondo celeste suave, texto azul y
                 destello dorado (como la referencia) */}
@@ -116,7 +130,9 @@ export default function HeroV2() {
             </p>
 
             {/* Titular */}
-            <h1 className="mt-6 font-[family-name:var(--font-jakarta)] text-5xl font-extrabold leading-[1.05] tracking-tight sm:text-6xl lg:text-7xl">
+            {/* Titular: más grande en escritorio (80 px) y con un poco más de
+                espacio entre letras, para que se acerque a la foto. */}
+            <h1 className="mt-6 font-[family-name:var(--font-jakarta)] text-5xl font-extrabold leading-[1.05] tracking-tight sm:text-6xl lg:text-[80px] lg:tracking-normal">
               <span className="whitespace-nowrap" style={{ color: "#0f1f3d" }}>
                 Aprende inglés.
               </span>
@@ -186,42 +202,48 @@ export default function HeroV2() {
       </div>
 
       {/* ============ 3. FRANJA DE HABILIDADES (azul marino) ============ */}
-      {/* Hermana directa de la navbar (misma estructura: div w-full con
-          contenido max-w-[1600px]): su ancho es idéntico al del navbar. */}
-      {/* Altura manual: ajústala a gusto (h-28 móvil/tablet, lg:h-24
-          escritorio). El contenido se centra verticalmente. */}
-      <div className="h-36 w-full sm:h-32 lg:h-24" style={{ background: NAVY }}>
-        <ul className="mx-auto grid h-full max-w-[1600px] content-center grid-cols-2 gap-x-1 gap-y-3 px-4 sm:grid-cols-2 sm:px-8 lg:grid-cols-4">
+      {/* Diseño de la referencia: fondo azul marino, iconos de línea grandes
+          en amarillo, nombre en blanco y negrita, texto corto en gris claro y
+          separadores verticales cortos (no ocupan toda la altura). Cada
+          habilidad va centrada en su columna. Mismo ancho que la barra de
+          navegación (contenido max-w-[1600px]). */}
+      <div className="w-full" style={{ background: NAVY }}>
+        <ul className="mx-auto grid max-w-[1600px] grid-cols-2 gap-y-6 px-4 py-6 sm:px-8 lg:grid-cols-4 lg:py-5">
             {stripItems.map(({ icon: Icon, label, sub }, i) => (
-              <li
-                key={label}
-                className={`flex px-2 sm:px-4 lg:px-8 lg:first:pl-0 lg:last:pr-0 ${
-                  // Separadores verticales: en móvil y sm (2 columnas) solo los
-                  // impares; en lg (4 columnas) todos menos el primero.
-                  i % 2 === 1 ? "border-l-2 border-[#facc15]/70" : ""
-                } ${i > 0 ? "lg:border-l-2 lg:border-[#facc15]/70" : ""} ${
-                  i === 2 ? "sm:border-l-0" : ""
-                }`}
-              >
+              <li key={label} className="relative flex items-center justify-center">
+                {/* Separador vertical corto a la izquierda: en móvil (2
+                    columnas) solo en los impares; en escritorio (4 columnas)
+                    en todos menos el primero. */}
+                {i > 0 && (
+                  <span
+                    aria-hidden="true"
+                    className={`absolute left-0 top-1/2 h-10 w-px -translate-y-1/2 bg-white/30 ${
+                      i % 2 === 1 ? "block" : "hidden lg:block"
+                    }`}
+                  />
+                )}
+
                 {/* Cada habilidad lleva a "Los 4 Elementos", donde se explica
-                    en detalle. Al pasar el mouse el subtítulo se aclara y
-                    aparece una flecha. */}
+                    en detalle. Al pasar el mouse el nombre se vuelve amarillo
+                    y aparece una flecha. */}
                 <a
                   href="#elementos"
                   aria-label={`${label}: ${sub}. Ver en el método de los 4 Elementos`}
-                  className="group flex w-full items-center gap-3 rounded-lg py-1 transition-colors sm:gap-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#facc15]/70"
+                  className="group flex items-center gap-3 rounded-lg px-2 py-1 sm:gap-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#f4b528]/70"
                 >
                   <Icon
-                    className="h-8 w-8 flex-shrink-0 text-white transition-transform duration-200 group-hover:scale-110 sm:h-10 sm:w-10 lg:h-10 lg:w-10"
-                    strokeWidth={2}
+                    className="h-9 w-9 flex-shrink-0 text-[#f4b528] sm:h-11 sm:w-11"
+                    strokeWidth={1.9}
                     aria-hidden="true"
                   />
                   <span className="leading-tight">
-                    <span className="block text-base font-extrabold text-[#facc15] sm:text-lg lg:text-xl">{label}</span>
-                    <span className="mt-0.5 flex items-center gap-1 text-xs text-slate-300 transition-colors group-hover:text-white sm:text-sm lg:text-base">
+                    <span className="block text-base font-bold text-white transition-colors group-hover:text-[#f4b528] sm:text-lg">
+                      {label}
+                    </span>
+                    <span className="mt-0.5 flex items-center gap-1 text-xs text-slate-300 sm:text-sm">
                       {sub}
                       <ArrowRight
-                        className="h-3.5 w-3.5 -translate-x-1 opacity-0 transition-all duration-200 group-hover:translate-x-0 group-hover:opacity-100"
+                        className="h-3.5 w-3.5 -translate-x-1 text-[#f4b528] opacity-0 transition-all duration-200 group-hover:translate-x-0 group-hover:opacity-100"
                         strokeWidth={2.6}
                         aria-hidden="true"
                       />
@@ -235,3 +257,4 @@ export default function HeroV2() {
     </section>
   );
 }
+

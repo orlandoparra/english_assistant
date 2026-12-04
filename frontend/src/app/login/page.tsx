@@ -209,7 +209,7 @@ export default function LoginPage() {
           <button
             type="submit"
             disabled={submitting}
-            className={`mt-2 w-full ${primaryButton3D} px-4 py-2.5 text-sm disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:bg-[#2574de]`}
+            className={`mt-2 w-full ${primaryButton3D} px-4 py-2.5 text-sm disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:bg-[#0d3e92]`}
           >
             {submitting ? "Iniciando Sesión…" : "Iniciar Sesión"}
             {!submitting && (
