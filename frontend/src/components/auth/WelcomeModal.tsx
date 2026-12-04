@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
 import { ArrowRight, Check } from "lucide-react";
+import { primaryButton3D } from "@/lib/buttonStyles";
 
 /**
  * WelcomeModal: ventana de bienvenida tras crear una cuenta.
@@ -108,7 +109,7 @@ export default function WelcomeModal({ firstName, level, onContinue }: WelcomeMo
             ref={buttonRef}
             type="button"
             onClick={onContinue}
-            className="mt-7 inline-flex w-full items-center justify-center gap-3 rounded-xl bg-[linear-gradient(180deg,#1d6fd6_0%,#154fb0_55%,#0b3aa0_100%)] px-4 py-3 text-sm font-semibold text-white shadow-lg shadow-brand-700/30 ring-1 ring-inset ring-white/20 transition-all hover:-translate-y-0.5 hover:shadow-xl focus:outline-none focus-visible:ring-4 focus-visible:ring-[#1d6fd6]/40"
+            className={`mt-7 w-full ${primaryButton3D} px-4 py-3 text-sm focus:outline-none focus-visible:ring-4 focus-visible:ring-[#1d6fd6]/40`}
           >
             Ir a mi panel
             <ArrowRight className="h-[18px] w-[18px] text-white" strokeWidth={2.4} aria-hidden="true" />

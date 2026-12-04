@@ -10,6 +10,7 @@ import {
   Sparkles,
   TrendingUp,
 } from "lucide-react";
+import { primaryButton3D } from "@/lib/buttonStyles";
 
 /**
  * HeroV2: versión alternativa del encabezado de la home, idéntica a la imagen
@@ -135,7 +136,7 @@ export default function HeroV2() {
             <div className="mt-9 flex flex-col gap-4 sm:flex-row">
               <Link
                 href="/register"
-                className="inline-flex items-center justify-center gap-3 rounded-xl bg-[linear-gradient(180deg,#1d6fd6_0%,#154fb0_55%,#0b3aa0_100%)] px-7 py-3.5 text-base font-semibold text-white shadow-lg shadow-brand-700/30 ring-1 ring-inset ring-white/20 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-xl"
+                className={`${primaryButton3D} px-7 py-3.5 text-base`}
               >
                 Comenzar Ahora
                 {/* Flecha de avance */}

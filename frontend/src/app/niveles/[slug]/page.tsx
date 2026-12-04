@@ -6,6 +6,7 @@ import { Suspense } from "react";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 import BackHomeLink from "@/components/BackHomeLink";
 import SiteNavbar from "@/components/SiteNavbar";
+import { primaryButton3D } from "@/lib/buttonStyles";
 import { getLevel, levels } from "@/lib/levels";
 
 /**
@@ -49,10 +50,15 @@ export default function LevelPage({ params }: PageProps<"/niveles/[slug]">) {
     <>
       <SiteNavbar active="niveles" />
 
-      <article className="mx-auto max-w-3xl px-6 pb-20 pt-8">
-        {/* Volver a la página principal */}
+      {/* "Volver al inicio", arriba a la izquierda. En móvil y tablet va
+          alineado con el contenido; en escritorio queda a medio camino entre
+          el borde de la pantalla y el contenido (ancho máximo de 1200 px), ni
+          pegado al borde ni encima del texto. */}
+      <div className="mx-auto w-full max-w-3xl px-6 pt-8 lg:max-w-[1200px] lg:px-8">
         <BackHomeLink href="/#niveles" />
+      </div>
 
+      <article className="mx-auto max-w-3xl px-6 pb-20">
         {/* Contenido del nivel: depende de la URL, por eso va en Suspense */}
         <Suspense fallback={<LevelSkeleton />}>
           <LevelContent params={params} />
@@ -70,8 +76,12 @@ async function LevelContent({ params }: Pick<PageProps<"/niveles/[slug]">, "para
 
   return (
     <>
-      {/* Imagen del nivel (o cabecera de color si aún no hay foto) */}
-      <div className="relative mx-auto mt-6 aspect-[4/3] w-full max-w-md overflow-hidden rounded-2xl shadow-sm">
+      {/* Imagen del nivel (o cabecera de color si aún no hay foto). Al pasar
+          el mouse la foto crece un 5 % por dentro del marco redondeado, igual
+          que en las tarjetas del carrusel; `[&:hover]` hace que también se vea
+          en la vista móvil de F12. Sin movimiento si el sistema tiene
+          desactivadas las animaciones. */}
+      <div className="group relative mx-auto mt-6 aspect-[4/3] w-full max-w-md overflow-hidden rounded-2xl shadow-sm">
         {level.image ? (
           <Image
             src={level.image}
@@ -79,7 +89,7 @@ async function LevelContent({ params }: Pick<PageProps<"/niveles/[slug]">, "para
             fill
             priority
             sizes="(min-width: 768px) 448px, 100vw"
-            className="object-cover"
+            className="object-cover transition-transform duration-500 ease-out group-[&:hover]:scale-105 motion-reduce:transition-none motion-reduce:group-[&:hover]:scale-100"
             style={{ objectPosition: level.imagePosition ?? "center" }}
           />
         ) : (
@@ -130,7 +140,7 @@ async function LevelContent({ params }: Pick<PageProps<"/niveles/[slug]">, "para
       <div className="mt-12 flex justify-center">
         <Link
           href="/register"
-          className="inline-flex items-center justify-center gap-3 rounded-xl bg-[linear-gradient(180deg,#1d6fd6_0%,#154fb0_55%,#0b3aa0_100%)] px-7 py-3.5 text-base font-semibold text-white shadow-lg shadow-brand-700/30 ring-1 ring-inset ring-white/20 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-xl"
+          className={`${primaryButton3D} px-7 py-3.5 text-base`}
         >
           Comenzar ahora
           <ArrowRight className="h-[18px] w-[18px] text-white" strokeWidth={2.4} aria-hidden="true" />

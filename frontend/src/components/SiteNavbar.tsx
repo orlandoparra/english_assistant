@@ -131,21 +131,23 @@ export default function SiteNavbar({
           </span>
         </Link>
 
-        {/* Links centrados (solo escritorio) */}
-        <ul className="mx-auto hidden items-center gap-8 lg:flex">
-          {navItems.map(({ key, icon: Icon, label, href }) => (
+        {/* Links centrados (solo escritorio). Sin iconos: la franja azul del
+            hero ya lleva iconos, y repetirlos aquí recargaba la vista. Los
+            iconos se mantienen en el menú móvil, donde ayudan a ubicar cada
+            opción en una lista vertical. */}
+        <ul className="mx-auto hidden items-center gap-6 lg:flex">
+          {navItems.map(({ key, label, href }) => (
             <li key={key}>
               <Link
                 href={href}
                 aria-current={key === active ? "page" : undefined}
-                className={`relative flex items-center gap-1.5 rounded-full px-4 py-2 text-[15px] font-semibold transition-colors ${
+                className={`relative flex items-center rounded-full px-4 py-2 text-[15px] font-semibold transition-colors ${
                   key === active
                     ? // Ítem activo: pastilla sutil con aro amarillo tenue
                       "bg-white/10 text-white ring-1 ring-inset ring-[#facc15]/60"
                     : "text-white/85 hover:bg-white/5 hover:text-[#facc15]"
                 }`}
               >
-                <Icon className="h-[18px] w-[18px] text-sky-300" strokeWidth={2.2} aria-hidden="true" />
                 {label}
               </Link>
             </li>

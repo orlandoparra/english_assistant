@@ -43,7 +43,7 @@ export default function WhySection() {
           <p className="inline-flex w-fit items-center gap-2 rounded-full bg-[#e8f0fe] px-4 py-2">
             <Sparkles
               className="h-4 w-4"
-              style={{ color: "#aca37e", fill: "#aca37e" }}
+              style={{ color: "#facc15", fill: "#facc15" }}
               strokeWidth={2.4}
               aria-hidden="true"
             />

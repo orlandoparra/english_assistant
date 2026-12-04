@@ -37,8 +37,12 @@ export default function AuthShell({
       <SiteNavbar />
 
       <main className="w-full overflow-x-hidden bg-sky-soft px-4 pb-12 pt-6">
-        {/* "Volver al inicio", arriba a la izquierda y alineado con la tarjeta */}
-        <div className="mx-auto w-full max-w-4xl">
+        {/* "Volver al inicio", arriba a la izquierda. En móvil y tablet va
+            alineado con la tarjeta; en escritorio se alinea con el logo de la
+            barra de navegación (mismo ancho máximo de 1600 px y el mismo margen
+            izquierdo: px-4 del main + lg:px-4 = 32 px, igual que el px-8 de la
+            barra), para quedar más a la izquierda. */}
+        <div className="mx-auto w-full max-w-4xl lg:max-w-[1600px] lg:px-4">
           <BackHomeLink />
         </div>
 

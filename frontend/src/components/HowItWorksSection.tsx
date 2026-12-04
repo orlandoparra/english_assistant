@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowRight, Sparkles } from "lucide-react";
+import { primaryButton3D } from "@/lib/buttonStyles";
 
 /**
  * HowItWorksSection: sección "Cómo funciona" (tres pasos para empezar).
@@ -133,13 +134,16 @@ export default function HowItWorksSection() {
         </ol>
 
         {/* Llamada a la acción */}
+        {/* Botón con la forma y el color de los botones principales de la
+            página, más el borde blanco y la sombra de las flechas de "Niveles"
+            para el efecto 3D; crece al pasar el mouse. */}
         <div className="mt-12 flex justify-center">
           <Link
             href="/register"
-            className="inline-flex items-center justify-center gap-3 rounded-xl bg-[linear-gradient(180deg,#1d6fd6_0%,#154fb0_55%,#0b3aa0_100%)] px-7 py-3.5 text-base font-semibold text-white shadow-lg shadow-brand-700/30 ring-1 ring-inset ring-white/20 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-xl"
+            className={`${primaryButton3D} px-7 py-3.5 text-base`}
           >
             Crear mi cuenta gratis
-            <ArrowRight className="h-[18px] w-[18px] text-white" strokeWidth={2.4} aria-hidden="true" />
+            <ArrowRight className="h-[18px] w-[18px] text-white" strokeWidth={3} aria-hidden="true" />
           </Link>
         </div>
       </div>

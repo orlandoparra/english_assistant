@@ -27,6 +27,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ArrowRight } from "lucide-react";
 import AuthShell from "@/components/auth/AuthShell";
+import { primaryButton3D } from "@/lib/buttonStyles";
 import FloatingField from "@/components/auth/FloatingField";
 import { useAuth } from "@/context/AuthContext";
 import { ApiError } from "@/lib/api";
@@ -208,7 +209,7 @@ export default function LoginPage() {
           <button
             type="submit"
             disabled={submitting}
-            className="mt-2 inline-flex w-full items-center justify-center gap-3 rounded-xl bg-[linear-gradient(180deg,#1d6fd6_0%,#154fb0_55%,#0b3aa0_100%)] px-4 py-2.5 text-sm font-semibold text-white shadow-lg shadow-brand-700/30 ring-1 ring-inset ring-white/20 transition-all hover:-translate-y-0.5 hover:shadow-xl disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0"
+            className={`mt-2 w-full ${primaryButton3D} px-4 py-2.5 text-sm disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:bg-[#2574de]`}
           >
             {submitting ? "Iniciando Sesión…" : "Iniciar Sesión"}
             {!submitting && (

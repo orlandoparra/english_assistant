@@ -2,8 +2,8 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useCallback, useEffect, useRef, useState } from "react";
-import { ChevronLeft, ChevronRight, Sparkles } from "lucide-react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { ChevronLeft, ChevronRight, Pause, Play, Sparkles } from "lucide-react";
 import { levels } from "@/lib/levels";
 
 /**
@@ -20,12 +20,35 @@ import { levels } from "@/lib/levels";
  *
  * "Ver nivel" lleva a /niveles/[slug], la página con todos los temas.
  *
+ * Avance automático: cada 2,5 s pasa a la siguiente tarjeta. Al llegar a la
+ * última regresa del mismo modo, tarjeta por tarjeta, hasta la primera, y
+ * vuelve a avanzar (ida y vuelta). Se pausa con el mouse o el foco del teclado
+ * encima, solo corre mientras el carrusel se ve en pantalla, y se detiene del
+ * todo en cuanto el visitante usa las flechas o desliza con el dedo. No corre
+ * si el sistema tiene desactivadas las animaciones.
+ *
  * Client component: necesita estado para las flechas.
  */
 
-/** Estilo común de las tarjetas del carrusel (prueba de nivel y niveles). */
+/**
+ * Estilo común de las tarjetas del carrusel (prueba de nivel y niveles).
+ * `group` permite que la foto reaccione cuando el mouse pasa por la tarjeta.
+ */
 const cardClass =
-  "flex shrink-0 basis-full snap-start flex-col rounded-xl border border-transparent bg-white p-4 shadow-[0_1px_3px_rgba(15,23,42,0.08)] transition-shadow duration-200 sm:basis-[calc(50%-12px)] lg:basis-[calc(33.333%-16px)] [&:hover]:border-slate-200 [&:hover]:shadow-[0_0_2px_rgba(15,23,42,0.35),0_3px_8px_rgba(15,23,42,0.22)] active:border-slate-200 active:shadow-[0_0_2px_rgba(15,23,42,0.35),0_3px_8px_rgba(15,23,42,0.22)]";
+  "group flex shrink-0 basis-full snap-start flex-col rounded-xl border border-transparent bg-white p-4 shadow-[0_1px_3px_rgba(15,23,42,0.08)] transition-shadow duration-200 sm:basis-[calc(50%-12px)] lg:basis-[calc(33.333%-16px)] [&:hover]:border-slate-200 [&:hover]:shadow-[0_0_2px_rgba(15,23,42,0.35),0_3px_8px_rgba(15,23,42,0.22)] active:border-slate-200 active:shadow-[0_0_2px_rgba(15,23,42,0.35),0_3px_8px_rgba(15,23,42,0.22)]";
+
+/** Tiempo que se muestra cada tarjeta antes de pasar a la siguiente. */
+const AUTOPLAY_MS = 2500;
+
+/**
+ * Zoom suave de la foto al pasar el mouse por la tarjeta (5 %, en 0,5 s). El
+ * contenedor de la foto tiene `overflow-hidden` y bordes redondeados, así la
+ * foto crece por dentro sin salirse ni deformar la tarjeta. Se usa
+ * `group-[&:hover]:` para que también se vea en la vista móvil de F12. Quien
+ * tenga desactivadas las animaciones en su sistema no verá el movimiento.
+ */
+const imageZoomClass =
+  "object-cover transition-transform duration-500 ease-out group-[&:hover]:scale-105 motion-reduce:transition-none motion-reduce:group-[&:hover]:scale-100";
 
 /**
  * Botón circular de flecha del carrusel, con el mismo estilo que el icono de
@@ -86,7 +109,74 @@ export default function LevelsSection() {
     return () => window.removeEventListener("resize", update);
   }, [update]);
 
+  // --- Avance automático -------------------------------------------------
+  // Pausa mientras el mouse o el foco del teclado están sobre el carrusel.
+  const [hovering, setHovering] = useState(false);
+  const [focused, setFocused] = useState(false);
+  // Se detiene del todo cuando el visitante usa las flechas o desliza: a
+  // partir de ahí controla él el carrusel.
+  const [userTookControl, setUserTookControl] = useState(false);
+  // Solo avanza mientras el carrusel se ve en pantalla.
+  const [visible, setVisible] = useState(false);
+  // Respeta a quien tiene desactivadas las animaciones en su sistema.
+  const [reducedMotion, setReducedMotion] = useState(false);
+
+  // Con Cache Components, Next conserva la página oculta (Activity) al navegar
+  // en lugar de desmontarla, así que el estado sobrevive. Al ocultarse la
+  // página se reinicia la pausa: si el visitante entra a un nivel y vuelve, el
+  // carrusel retoma el avance automático. (Patrón de la guía de Next:
+  // node_modules/next/dist/docs/01-app/02-guides/migrating-to-cache-components.md)
+  useLayoutEffect(() => {
+    return () => {
+      setUserTookControl(false);
+      setHovering(false);
+      setFocused(false);
+    };
+  }, []);
+
+  useEffect(() => {
+    const query = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const sync = () => setReducedMotion(query.matches);
+    sync();
+    query.addEventListener("change", sync);
+    return () => query.removeEventListener("change", sync);
+  }, []);
+
+  useEffect(() => {
+    const track = trackRef.current;
+    if (!track) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => setVisible(entry.isIntersecting),
+      { threshold: 0.4 },
+    );
+    observer.observe(track);
+    return () => observer.disconnect();
+  }, []);
+
+  const autoplay = visible && !hovering && !focused && !userTookControl && !reducedMotion;
+
+  // Sentido del avance: 1 hacia la derecha, -1 de regreso. Se guarda en una
+  // ref para que cambiar de sentido no reinicie el temporizador.
+  const directionRef = useRef<1 | -1>(1);
+
+  useEffect(() => {
+    if (!autoplay) return;
+    const id = window.setInterval(() => {
+      const track = trackRef.current;
+      if (!track) return;
+      const atLast = track.scrollLeft + track.clientWidth >= track.scrollWidth - 2;
+      const atFirst = track.scrollLeft <= 2;
+      // Ida y vuelta: al llegar a un extremo cambia de sentido y sigue
+      // tarjeta por tarjeta, con el mismo movimiento (sin saltar al inicio).
+      if (atLast) directionRef.current = -1;
+      else if (atFirst) directionRef.current = 1;
+      track.scrollBy({ left: directionRef.current * step(), behavior: "smooth" });
+    }, AUTOPLAY_MS);
+    return () => window.clearInterval(id);
+  }, [autoplay, step]);
+
   const scrollByCards = (direction: 1 | -1) => {
+    setUserTookControl(true);
     trackRef.current?.scrollBy({ left: direction * step(), behavior: "smooth" });
   };
 
@@ -98,6 +188,7 @@ export default function LevelsSection() {
   const goToTest = () => {
     const track = trackRef.current;
     if (!track) return;
+    setUserTookControl(true);
     track.scrollIntoView({ behavior: "smooth", block: "center" });
     track.scrollTo({ left: track.scrollWidth, behavior: "smooth" });
   };
@@ -151,8 +242,24 @@ export default function LevelsSection() {
         <div
           ref={trackRef}
           onScroll={update}
+          onMouseEnter={() => setHovering(true)}
+          onMouseLeave={() => setHovering(false)}
+          onFocus={() => setFocused(true)}
+          onBlur={(event) => {
+            // Solo deja de estar enfocado si el foco sale del carrusel.
+            if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
+              setFocused(false);
+            }
+          }}
+          // Deslizar con el dedo o la rueda del mouse: el visitante toma el
+          // control y el avance automático se detiene.
+          onTouchStart={() => setUserTookControl(true)}
+          onWheel={(event) => {
+            if (Math.abs(event.deltaX) > Math.abs(event.deltaY)) setUserTookControl(true);
+          }}
           className="flex min-w-0 flex-1 snap-x snap-mandatory scroll-px-2 gap-6 overflow-x-auto scroll-smooth px-2 py-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
           aria-label="Niveles de inglés"
+          aria-live={autoplay ? "off" : "polite"}
         >
           {levels.map(({ slug, code, name, desc, image, imagePosition }) => (
             <article key={code} className={cardClass}>
@@ -164,7 +271,7 @@ export default function LevelsSection() {
                     alt={`Estudiante en el nivel ${code} ${name}`}
                     fill
                     sizes="(min-width: 1024px) 360px, (min-width: 640px) 50vw, 100vw"
-                    className="object-cover"
+                    className={imageZoomClass}
                     style={{ objectPosition: imagePosition ?? "center" }}
                   />
                 ) : (
@@ -207,7 +314,7 @@ export default function LevelsSection() {
                 alt="Persona realizando la prueba de nivel de inglés"
                 fill
                 sizes="(min-width: 1024px) 360px, (min-width: 640px) 50vw, 100vw"
-                className="object-cover"
+                className={imageZoomClass}
               />
             </div>
 
@@ -249,19 +356,42 @@ export default function LevelsSection() {
         />
       </div>
 
-      {/* Flechas en móvil: debajo del carrusel, centradas */}
-      <div className="mt-6 flex justify-center gap-16 sm:hidden">
+      {/* Controles bajo el carrusel. En móvil: flechas a los lados y el botón
+          de pausa en el centro. Desde tablet: solo el botón de pausa (las
+          flechas ya están a los lados del carrusel). */}
+      <div className="mt-6 flex items-center justify-center gap-8">
         <ArrowButton
           direction="prev"
           disabled={atStart}
           onClick={() => scrollByCards(-1)}
-          className="flex"
+          className="flex sm:hidden"
         />
+
+        {/* Pausar / reanudar el avance automático (pauta WCAG 2.2.2: todo lo
+            que se mueve solo debe poder detenerse). Se oculta si el sistema
+            tiene desactivadas las animaciones, porque entonces no avanza. */}
+        {!reducedMotion && (
+          <button
+            type="button"
+            onClick={() => setUserTookControl((stopped) => !stopped)}
+            aria-label={userTookControl ? "Reanudar el avance automático" : "Pausar el avance automático"}
+            aria-pressed={userTookControl}
+            className="inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold text-[#0e1c4e] ring-1 ring-inset ring-slate-200 transition-colors hover:bg-slate-50"
+          >
+            {userTookControl ? (
+              <Play className="h-4 w-4 text-[#1d6fd6]" fill="currentColor" aria-hidden="true" />
+            ) : (
+              <Pause className="h-4 w-4 text-[#1d6fd6]" fill="currentColor" aria-hidden="true" />
+            )}
+            {userTookControl ? "Reanudar" : "Pausar"}
+          </button>
+        )}
+
         <ArrowButton
           direction="next"
           disabled={atEnd}
           onClick={() => scrollByCards(1)}
-          className="flex"
+          className="flex sm:hidden"
         />
       </div>
     </section>
