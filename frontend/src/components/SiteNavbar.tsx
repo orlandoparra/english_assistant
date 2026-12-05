@@ -106,7 +106,7 @@ export default function SiteNavbar({
     <>
       {/* ===== 1. Franja superior de contacto (todos los tamaños, no fija) ===== */}
       <div className="w-full" style={{ backgroundColor: NAVY, ...zoomStyle }}>
-        <p className="mx-auto flex max-w-[1600px] items-center justify-center gap-2 px-3 py-2 text-[11px] font-medium text-white/90 sm:px-8 sm:py-2.5 sm:text-[13px]"><Globe className="h-4 w-4 shrink-0" style={{ color: AMBER }} strokeWidth={2.2} aria-hidden="true" />{TOP_BAR_TEXT}</p>
+        <p className="mx-auto flex max-w-[1600px] items-center justify-center gap-2 px-3 py-3 text-xs font-medium text-white/90 sm:px-8 sm:py-3.5 sm:text-[15px]"><Globe className="h-5 w-5 shrink-0" style={{ color: AMBER }} strokeWidth={2.2} aria-hidden="true" />{TOP_BAR_TEXT}</p>
       </div>
 
       {/* ===== 2. Barra principal blanca, fija arriba al hacer scroll =====
@@ -157,7 +157,7 @@ export default function SiteNavbar({
               línea del mismo azul se dibuja de izquierda a derecha bajo toda
               la palabra, poco a poco (0,35 s). El enlace activo queda con el
               texto azul y la línea completa. */}
-          <ul className="mx-auto hidden items-center gap-8 lg:flex">
+          <ul className="mx-auto hidden items-center gap-9 lg:flex">
             {navItems.map(({ key, label, href }) => {
               const isActive = key === active;
               return (
@@ -165,7 +165,7 @@ export default function SiteNavbar({
                   <Link
                     href={href}
                     aria-current={isActive ? "page" : undefined}
-                    className={`group relative block py-2 text-[13px] font-bold uppercase tracking-[0.08em] transition-colors duration-300 hover:text-[#2563eb] ${
+                    className={`group relative block py-2 text-[15px] font-bold uppercase tracking-[0.08em] transition-colors duration-300 hover:text-[#2563eb] ${
                       isActive ? "text-[#2563eb]" : "text-[#0e1c4e]"
                     }`}
                   >
@@ -189,7 +189,7 @@ export default function SiteNavbar({
               móvil y tablet sin chocar con el `inline-flex` del estilo. */}
           <Link
             href="/login"
-            className={`${primaryButton3D} flex-shrink-0 gap-2 px-6 py-3 text-[13px] uppercase tracking-[0.08em] max-lg:hidden`}
+            className={`${primaryButton3D} flex-shrink-0 gap-2 px-6 py-3 text-[15px] uppercase tracking-[0.08em] max-lg:hidden`}
           >
             <User className="h-4 w-4" strokeWidth={2.6} aria-hidden="true" />
             Login
@@ -258,6 +258,8 @@ export default function SiteNavbar({
     </>
   );
 }
+
+
 
 
 

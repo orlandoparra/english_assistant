@@ -6,7 +6,6 @@ import {
   Globe,
   Headphones,
   Mic,
-  Play,
   Sparkles,
   TrendingUp,
 } from "lucide-react";
@@ -114,7 +113,7 @@ export default function HeroV2() {
             encoja a su contenido y quede centrado; así el texto queda pegado
             a la izquierda con su padding lg:pl-20 (antes pl-32, se acercó al
             borde para dejar más espacio a la foto). */}
-        <div className="relative order-1 w-full px-5 pt-8 pb-8 sm:px-8 sm:pb-12 md:order-2 md:pt-10 md:pb-28 lg:pl-10 lg:pr-12 lg:pt-12 lg:pb-36">
+        <div className="relative order-1 w-full px-5 pt-8 pb-8 sm:px-8 sm:pb-12 md:order-2 md:pt-10 md:pb-28 lg:pl-10 lg:pr-12 lg:pt-12 lg:pb-28">
           <div className="max-w-2xl lg:max-w-4xl">
             {/* Badge: guion amarillo + texto en mayúsculas */}
             {/* Badge estilo pastilla: fondo celeste suave, texto azul y
@@ -154,7 +153,7 @@ export default function HeroV2() {
             <div className="mt-9 flex flex-col gap-4 sm:flex-row">
               <Link
                 href="/register"
-                className={`${primaryButton3D} px-7 py-3.5 text-base`}
+                className={`${primaryButton3D} px-12 py-4 text-lg`}
               >
                 Comenzar Ahora
                 {/* Flecha de avance */}
@@ -164,19 +163,7 @@ export default function HeroV2() {
                   aria-hidden="true"
                 />
               </Link>
-              <a
-                href="#nosotros"
-                className="inline-flex items-center justify-center gap-3 rounded-xl border border-[#0d3e92]/30 bg-white px-7 py-3.5 text-base font-semibold text-[#0d3e92] shadow-sm ring-1 ring-inset ring-black/5 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#0d3e92]/50 hover:shadow-md"
-              >
-                {/* Icono de play: círculo azul con triángulo blanco, delineado
-                    igual que el botón */}
-                <span
-                  className="flex h-7 w-7 items-center justify-center rounded-full bg-[#0d3e92]"
-                >
-                  <Play className="h-3.5 w-3.5 text-white" fill="currentColor" aria-hidden="true" />
-                </span>
-                Discover More
-              </a>
+
             </div>
 
 
@@ -211,7 +198,7 @@ export default function HeroV2() {
           habilidad va centrada en su columna. Mismo ancho que la barra de
           navegación (contenido max-w-[1600px]). */}
       <div className="w-full" style={{ background: NAVY }}>
-        <ul className="mx-auto grid max-w-[1600px] grid-cols-2 gap-y-6 px-4 py-6 sm:px-8 lg:grid-cols-4 lg:py-5">
+        <ul className="mx-auto grid max-w-[1600px] grid-cols-2 gap-y-8 px-4 py-8 sm:px-8 lg:grid-cols-4 lg:py-8">
             {stripItems.map(({ icon: Icon, label, sub }, i) => (
               <li key={label} className="relative flex items-center justify-center">
                 {/* Separador vertical corto a la izquierda: en móvil (2
@@ -220,7 +207,7 @@ export default function HeroV2() {
                 {i > 0 && (
                   <span
                     aria-hidden="true"
-                    className={`absolute left-0 top-1/2 h-10 w-px -translate-y-1/2 bg-white/30 ${
+                    className={`absolute left-0 top-1/2 h-14 w-px -translate-y-1/2 bg-white/30 ${
                       i % 2 === 1 ? "block" : "hidden lg:block"
                     }`}
                   />
@@ -235,15 +222,15 @@ export default function HeroV2() {
                   className="group flex items-center gap-3 rounded-lg px-2 py-1 sm:gap-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#f4b528]/70"
                 >
                   <Icon
-                    className="h-9 w-9 flex-shrink-0 text-[#f4b528] sm:h-11 sm:w-11"
+                    className="h-11 w-11 flex-shrink-0 text-[#f4b528] transition-all duration-300 group-[&:hover]:scale-110 group-[&:hover]:text-white group-active:scale-110 group-active:text-white group-focus-visible:scale-110 group-focus-visible:text-white sm:h-14 sm:w-14"
                     strokeWidth={1.9}
                     aria-hidden="true"
                   />
                   <span className="leading-tight">
-                    <span className="block text-base font-bold text-white transition-colors group-hover:text-[#f4b528] sm:text-lg">
+                    <span className="block text-lg font-bold text-white transition-colors group-hover:text-[#f4b528] sm:text-2xl">
                       {label}
                     </span>
-                    <span className="mt-0.5 flex items-center gap-1 text-xs text-slate-300 sm:text-sm">
+                    <span className="mt-1 flex items-center gap-1 text-sm text-slate-300 sm:text-base">
                       {sub}
                       <ArrowRight
                         className="h-3.5 w-3.5 -translate-x-1 text-[#f4b528] opacity-0 transition-all duration-200 group-hover:translate-x-0 group-hover:opacity-100"
@@ -260,6 +247,8 @@ export default function HeroV2() {
     </section>
   );
 }
+
+
 
 
 

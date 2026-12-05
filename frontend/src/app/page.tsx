@@ -1,3 +1,4 @@
+﻿import ClosingBanner from "@/components/ClosingBanner";
 import ElementsSection from "@/components/ElementsSection";
 import FaqSection from "@/components/FaqSection";
 import HeroV2 from "@/components/HeroV2";
@@ -36,6 +37,10 @@ export default function Home() {
 
       {/* Sección: Preguntas Frecuentes (acordeón) */}
       <FaqSection />
+
+      {/* Banner de cierre con frase motivacional, justo antes del pie */}
+      <ClosingBanner />
     </>
   );
 }
+
